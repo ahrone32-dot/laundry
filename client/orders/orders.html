@@ -273,6 +273,41 @@
 
             </section>
 
+
+            <!-- 4. declined by the shop or cancelled by the client -->
+            <section class="card table-card" aria-labelledby="closedTitle">
+
+                <header class="card-head">
+                    <div class="card-icon"><i class="icon-ban"></i></div>
+                    <div>
+                        <h3 id="closedTitle">Declined and cancelled</h3>
+                        <p>Orders the shop declined or you cancelled.</p>
+                    </div>
+                    <span class="count-pill" id="closedCount">0</span>
+                </header>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order no.</th>
+                                <th>Pick-up requested</th>
+                                <th>Status</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody id="closedBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="closedEmpty" hidden>
+                    <i class="icon-ban"></i>
+                    <strong>Nothing here</strong>
+                    <span>Declined or cancelled orders show up here.</span>
+                </div>
+
+            </section>
+
         </div>
 
     </main>
@@ -315,6 +350,35 @@
             <footer class="modal-foot">
                 <button type="button" class="btn btn-ghost" id="editCancel">Cancel</button>
                 <button type="submit" class="btn btn-primary"><i class="icon-check"></i><span>Save change</span></button>
+            </footer>
+
+        </form>
+    </div>
+
+    <!-- cancel an order -->
+    <div class="backdrop" id="cancelBackdrop" hidden>
+        <form class="modal" id="cancelForm" role="dialog" aria-modal="true" aria-labelledby="cancelTitle" novalidate>
+
+            <header class="modal-head">
+                <div class="card-icon"><i class="icon-ban"></i></div>
+                <div>
+                    <h3 id="cancelTitle">Cancel order</h3>
+                    <p id="cancelSubtitle">This cannot be undone.</p>
+                </div>
+                <button type="button" class="icon-btn" id="cancelClose" aria-label="Close"><i class="icon-x"></i></button>
+            </header>
+
+            <div class="modal-body">
+                <div class="field">
+                    <label class="label" for="cancelReason">Reason (optional)</label>
+                    <textarea id="cancelReason" class="cancel-reason" maxlength="200" rows="3" placeholder="e.g. I changed my mind"></textarea>
+                </div>
+                <p class="field-hint" style="margin-top:14px">The shop will be told right away. You can place a new order any time.</p>
+            </div>
+
+            <footer class="modal-foot">
+                <button type="button" class="btn btn-ghost" id="cancelKeep">Keep order</button>
+                <button type="submit" class="btn btn-danger" id="cancelSubmit"><i class="icon-ban"></i><span>Cancel order</span></button>
             </footer>
 
         </form>

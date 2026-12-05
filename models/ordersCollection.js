@@ -72,7 +72,7 @@ const OrderSchema = new mongoose.Schema({
 
     status: {
         type: String,
-        enum: ["request", "processing", "ready", "paid"],
+        enum: ["request", "processing", "ready", "paid", "declined", "cancelled"],
         default: "request"
     },
 
@@ -174,6 +174,27 @@ const OrderSchema = new mongoose.Schema({
     deliveredBy: {
         type: ActorSchema,
         default: null
+    },
+
+    // declined by admin/staff (request only) or cancelled by the client
+    declinedBy: {
+        type: ActorSchema,
+        default: null
+    },
+
+    declineReason: {
+        type: String,
+        default: ""
+    },
+
+    cancelledBy: {
+        type: ActorSchema,
+        default: null
+    },
+
+    cancelReason: {
+        type: String,
+        default: ""
     },
 
     payment: {

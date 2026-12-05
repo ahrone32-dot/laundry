@@ -5,6 +5,8 @@
      1. Order requests: not accepted by the shop yet
      2. Laundry orders: accepted, with weight and price once staff fill them in
      3. Ready for pick-up or delivery: staff pressed Done
+   Declined (by the shop) and cancelled (by the client) orders are listed in a fourth table.
+   The client can cancel until the laundry is collected or weighed.
    When an order is paid it leaves this page and shows in Reports.
    The client can change an order between pick-up and delivery until it is paid.
    Header, navigation and data come from ../shared/client-base.js.
@@ -31,6 +33,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const readyEmpty = byId("readyEmpty");
     const readyCount = byId("readyCount");
 
+    const closedBody = byId("closedBody");
+    const closedEmpty = byId("closedEmpty");
+    const closedCount = byId("closedCount");
+
+    const cancelBackdrop = byId("cancelBackdrop");
+    const cancelForm = byId("cancelForm");
+    const cancelSubtitle = byId("cancelSubtitle");
+    const cancelReason = byId("cancelReason");
+    const cancelSubmit = byId("cancelSubmit");
+
     const editBackdrop = byId("editBackdrop");
     const editForm = byId("editForm");
     const editSubtitle = byId("editSubtitle");
@@ -38,6 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editCancel = byId("editCancel");
 
     let editingId = null;
+    let cancellingId = null;
     let orders = [];
 
     async function loadMyOrdersFromDatabase() {
@@ -127,6 +140,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     deliveredBy:
                         order.deliveredBy || null,
 
+                    declinedBy: order.declinedBy || null,
+                    declineReason: order.declineReason || "",
+                    cancelledBy: order.cancelledBy || null,
+                    cancelReason: order.cancelReason || "",
+                    updatedAt: order.updatedAt || null,
+
                     payment:
                         order.payment || null
                 };
@@ -177,6 +196,35 @@ document.addEventListener("DOMContentLoaded", function () {
                '</button>';
     }
 
+    // same rule as the server: the client can cancel until the laundry is collected or weighed
+    function canCancel(order) {
+        if (order.status === "request") return true;
+
+        if (order.status === "processing") {
+            const weighed = (order.items || []).some(function (i) { return i.kg != null; }) ||
+                (order.kg != null && Number(order.kg) > 0);
+
+            return !order.pickedUpBy && !weighed;
+        }
+
+        return false;
+    }
+
+    function cancelButton(order) {
+        return '<button type="button" class="edit-button cancel-button" data-action="cancel" data-id="' + esc(order.id) + '" ' +
+                   'aria-label="Cancel order ' + esc(order.id) + '">' +
+                   '<i class="icon-ban"></i>Cancel' +
+               '</button>';
+    }
+
+    // Change + Cancel together (Cancel only while the shop has not collected or weighed the laundry)
+    function actionButtons(order) {
+        return '<span class="row-buttons">' +
+                   editButton(order) +
+                   (canCancel(order) ? cancelButton(order) : '') +
+               '</span>';
+    }
+
     function clientName(order) {
         return order.customer && order.customer.name ? order.customer.name : client.fullName(client.me);
     }
@@ -209,7 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         (o.createdAt ? '<span class="sub">Sent ' + esc(client.formatTime(o.createdAt)) + '</span>' : '') +
                     '</td>' +
                     '<td><span class="tag wait"><i class="icon-clock"></i>Not yet accepted</span></td>' +
-                    '<td class="right">' + editButton(o) + '</td>' +
+                    '<td class="right">' + actionButtons(o) + '</td>' +
                 '</tr>'
             );
         }).join("");
@@ -235,7 +283,34 @@ document.addEventListener("DOMContentLoaded", function () {
                         ? '<span class="strong">' + (Number(o.price) === 0 ? 'Free' : esc(client.money(o.price))) + '</span>' +
                           (o.freeWash ? '<span class="sub">Free wash applied</span>' : '')
                         : '<span class="blank">-</span>') + '</td>' +
-                    '<td class="right">' + editButton(o) + '</td>' +
+                    '<td class="right">' + actionButtons(o) + '</td>' +
+                '</tr>'
+            );
+        }).join("");
+    }
+
+    function renderClosed(list) {
+        closedCount.textContent = list.length;
+        closedEmpty.hidden = list.length !== 0;
+
+        closedBody.innerHTML = list.map(function (o) {
+            const declined = o.status === "declined";
+            const who = declined ? o.declinedBy : o.cancelledBy;
+            const reason = declined ? o.declineReason : o.cancelReason;
+            const when = who && who.at ? who.at : o.updatedAt;
+
+            return (
+                '<tr>' +
+                    '<td class="strong">' + esc(o.id) + '</td>' +
+                    '<td>' +
+                        (o.pickupAt ? esc(client.formatDateTime(o.pickupAt)) : '<span class="blank">-</span>') +
+                        (o.createdAt ? '<span class="sub">Sent ' + esc(client.formatTime(o.createdAt)) + '</span>' : '') +
+                    '</td>' +
+                    '<td>' +
+                        '<span class="tag bad"><i class="icon-ban"></i>' + (declined ? 'Declined by shop' : 'Cancelled by you') + '</span>' +
+                        (when ? '<span class="sub">' + esc(client.formatDateTime(when)) + '</span>' : '') +
+                    '</td>' +
+                    '<td>' + (reason ? esc(reason) : '<span class="blank">-</span>') + '</td>' +
                 '</tr>'
             );
         }).join("");
@@ -257,6 +332,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const processing = mine.filter(function (o) { return o.status === "processing"; }).sort(newestFirst);
         const ready = mine.filter(function (o) { return o.status === "ready"; }).sort(newestFirst);
 
+        const closed = mine.filter(function (o) {
+            return o.status === "declined" || o.status === "cancelled";
+        }).sort(function (a, b) {
+            return new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
+        });
+
+        renderClosed(closed);
         renderRequests(requests);
         renderOrderRows(processing, ordersBody, ordersEmpty, ordersCount);
         renderOrderRows(ready, readyBody, readyEmpty, readyCount);
@@ -270,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function openEdit(orderId) {
         const order = orders.find(function (o) {return o.id === orderId;});
 
-        if (!order || order.status === "paid") {
+        if (!order || ["request", "processing", "ready"].indexOf(order.status) === -1) {
             client.showToast("This order can no longer be changed.", true);
             render();
             return;
@@ -382,15 +464,99 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
+       CANCEL AN ORDER
+    ====================================================== */
+
+    function openCancel(orderId) {
+        const order = orders.find(function (o) { return o.id === orderId; });
+
+        if (!order || !canCancel(order)) {
+            client.showToast("This order can no longer be cancelled. Please contact the shop.", true);
+            render();
+            return;
+        }
+
+        cancellingId = order.id;
+        cancelSubtitle.textContent = "Order " + order.id + " will be cancelled. This cannot be undone.";
+        cancelReason.value = "";
+        cancelSubmit.disabled = false;
+
+        client.openBackdrop(cancelBackdrop);
+    }
+
+    function closeCancel() {
+        cancellingId = null;
+        client.closeBackdrop(cancelBackdrop);
+    }
+
+    cancelForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!cancellingId) return;
+
+        const order = orders.find(function (o) { return o.id === cancellingId; });
+
+        if (!order || !order.mongoId) {
+            client.showToast("Could not identify this order.", true);
+            return;
+        }
+
+        cancelSubmit.disabled = true;
+
+        try {
+            const response = await fetch("/orders/" + order.mongoId, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    status: "cancelled",
+                    cancelReason: cancelReason.value.trim(),
+                    cancelledBy: {
+                        role: "client",
+                        name: clientName(order),
+                        at: new Date().toISOString()
+                    }
+                })
+            });
+
+            const updated = await response.json();
+
+            if (!response.ok) {
+                throw new Error(updated.message || "Could not cancel order.");
+            }
+
+            const cancelledNo = order.id;
+
+            closeCancel();
+            await loadMyOrdersFromDatabase();
+
+            client.showToast("Order " + cancelledNo + " was cancelled");
+
+        } catch (error) {
+            console.error("CANCEL ORDER ERROR:", error);
+
+            cancelSubmit.disabled = false;
+            client.showToast("Could not cancel order: " + error.message, true);
+
+            // the shop may have just collected it: show the real state
+            loadMyOrdersFromDatabase();
+        }
+    });
+
+    byId("cancelClose").addEventListener("click", closeCancel);
+    byId("cancelKeep").addEventListener("click", closeCancel);
+
+
+    /* =====================================================
        EVENTS
     ====================================================== */
 
     // one click listener for the Change buttons in both tables
     document.addEventListener("click", function (event) {
         const button = event.target.closest("[data-action]");
-        if (!button || button.dataset.action !== "edit") return;
+        if (!button) return;
 
-        openEdit(button.dataset.id);
+        if (button.dataset.action === "edit") openEdit(button.dataset.id);
+        if (button.dataset.action === "cancel") openCancel(button.dataset.id);
     });
 
     // opens the order form from client-base.js; when an order is sent,

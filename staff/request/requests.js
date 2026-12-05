@@ -63,6 +63,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const handoverDelivery = byId("handoverDelivery");
 
     // record payment
+    const declineBackdrop = byId("declineBackdrop");
+    const declineForm = byId("declineForm");
+    const declineSubtitle = byId("declineSubtitle");
+    const declineReason = byId("declineReason");
+    const declineSubmit = byId("declineSubmit");
+
     const payBackdrop = byId("payBackdrop");
     const payClose = byId("payClose");
     const payCancel = byId("payCancel");
@@ -825,6 +831,9 @@ document.addEventListener("DOMContentLoaded", function () {
                            '<button type="button" class="btn btn-primary btn-sm" data-action="accept" data-id="' + esc(order.id) + '">' +
                                '<i class="icon-check"></i><span>Accept order</span>' +
                            '</button>' +
+                           '<button type="button" class="btn btn-decline btn-sm" data-action="decline" data-id="' + esc(order.id) + '">' +
+                               '<i class="icon-ban"></i><span>Decline</span>' +
+                           '</button>' +
                        '</div>' +
                    '</td>' +
                '</tr>';
@@ -1086,7 +1095,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* MODAL HELPERS */
 
-    const backdrops = [pickBackdrop, orderBackdrop, payBackdrop];
+    const backdrops = [pickBackdrop, orderBackdrop, payBackdrop, declineBackdrop];
 
     function syncScrollLock() {
         const anyOpen = backdrops.some(function (b) { return !b.hidden; });
@@ -1113,6 +1122,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key !== "Escape") return;
 
         if (!rowMenu.hidden) closeMenu();
+        else if (!declineBackdrop.hidden) closeBackdrop(declineBackdrop);
         else if (!payBackdrop.hidden) closeBackdrop(payBackdrop);
         else if (!orderBackdrop.hidden) closeBackdrop(orderBackdrop);
         else if (!pickBackdrop.hidden) closeBackdrop(pickBackdrop);
@@ -1184,6 +1194,75 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 }
+
+
+    /* DECLINE ORDER  (request -> declined, the client is told why) */
+
+    let decliningOrder = null;
+
+    function openDecline(order) {
+        if (!order || !order.mongoId) {
+            showToast("Could not identify this order", true);
+            return;
+        }
+
+        decliningOrder = order;
+        declineSubtitle.textContent = order.id + " \u00b7 " + (order.customer && order.customer.name ? order.customer.name : "Client");
+        declineReason.value = "";
+        declineSubmit.disabled = false;
+
+        openBackdrop(declineBackdrop);
+        declineReason.focus();
+    }
+
+    function closeDecline() {
+        decliningOrder = null;
+        closeBackdrop(declineBackdrop);
+    }
+
+    declineForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const order = decliningOrder;
+        if (!order) return;
+
+        declineSubmit.disabled = true;
+
+        try {
+            const response = await fetch("/orders/" + order.mongoId, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    status: "declined",
+                    declineReason: declineReason.value.trim(),
+                    declinedBy: actorNow()
+                })
+            });
+
+            const updated = await response.json();
+
+            if (!response.ok) {
+                throw new Error(updated.message || "Could not decline order");
+            }
+
+            closeDecline();
+            await loadOrdersFromDatabase();
+
+            showToast(order.id + " was declined");
+
+        } catch (error) {
+            console.error("DECLINE ORDER ERROR:", error);
+
+            declineSubmit.disabled = false;
+            showToast("Could not decline order: " + error.message, true);
+
+            // the client may have just cancelled it, or someone else accepted it
+            loadOrdersFromDatabase();
+        }
+    });
+
+    byId("declineClose").addEventListener("click", closeDecline);
+    byId("declineCancel").addEventListener("click", closeDecline);
 
 
     /*  DONE  (laundry orders -> ready) */
@@ -1953,6 +2032,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!order) return;
 
         if (action === "accept") await acceptOrder(order);
+        if (action === "decline") openDecline(order);
         if (action === "update") openOrderForm("update", order, null);
         if (action === "done") await finishOrder(order);
         if (action === "pay") openPayment(order);

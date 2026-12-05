@@ -695,6 +695,50 @@
     </div>
 
 
+    <!-- =====================================================
+         DECLINE REQUEST MODAL
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="declineBackdrop" hidden>
+
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="declineTitle">
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-ban"></i></span>
+
+                <div>
+                    <h2 id="declineTitle">Decline request</h2>
+                    <p id="declineSubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="declineClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="declineForm" novalidate>
+
+                <div class="decline-field">
+                    <label for="declineReason">Reason (optional, the client will see it)</label>
+                    <textarea id="declineReason" maxlength="200" rows="3" placeholder="e.g. Pick-up address is outside our service area"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="declineCancel">Keep request</button>
+                    <button type="submit" class="btn btn-danger" id="declineSubmit">
+                        <i class="icon-ban"></i><span>Decline request</span>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
     <!-- toast -->
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

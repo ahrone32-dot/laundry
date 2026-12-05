@@ -680,6 +680,29 @@ function returnText(order) {
         : "Pick-up at the shop";
 }
 
+// an order is "open" while it is still going through the shop
+function isOpenStatus(status) {
+    return status === "request" || status === "processing" || status === "ready";
+}
+
+// the client may cancel until the laundry is collected or weighed
+function canClientCancel(order) {
+    if (order.status === "request") return true;
+
+    if (order.status === "processing") {
+        const weighed = (order.items || []).some(function (i) { return i.kg != null; }) ||
+            (order.kg != null && Number(order.kg) > 0);
+
+        return !order.pickedUpBy && !weighed;
+    }
+
+    return false;
+}
+
+function cleanReason(value) {
+    return String(value || "").trim().slice(0, 200);
+}
+
 function cleanLines(lines) {
     return lines.filter(Boolean);
 }
@@ -780,6 +803,47 @@ async function notifyOrderChanged(order, before) {
             }
         }
 
+        if (order.status === "declined") {
+            const by = order.declinedBy && order.declinedBy.name ? " by " + order.declinedBy.name : "";
+
+            await notify(Object.assign(orderBasics(order), {
+                type: "order-declined",
+                userId: clientId,
+                title: "Order declined",
+                lead: no,
+                message: "was declined" + by + ".",
+                lines: cleanLines([
+                    order.declineReason ? "Reason: " + order.declineReason : "",
+                    "You can place a new order any time"
+                ])
+            }));
+        }
+
+        if (order.status === "cancelled") {
+            const roles = ["admin", "staff"];
+
+            // logistics already knew about it once the pick-up was approved
+            if (before.status === "processing" && order.type === "pick-up") roles.push("logistics");
+
+            await notify(Object.assign(orderBasics(order), {
+                type: "order-cancelled",
+                roles: roles,
+                title: "Order cancelled",
+                lead: customerName(order),
+                message: "cancelled " + no,
+                lines: cleanLines([order.cancelReason ? "Reason: " + order.cancelReason : ""])
+            }));
+
+            await notify(Object.assign(orderBasics(order), {
+                type: "order-cancelled",
+                userId: clientId,
+                title: "Order cancelled",
+                lead: no,
+                message: "was cancelled.",
+                lines: []
+            }));
+        }
+
         if (order.status === "paid") {
             await notify(Object.assign(orderBasics(order), {
                 type: "order-paid",
@@ -796,7 +860,7 @@ async function notifyOrderChanged(order, before) {
     }
 
     // the client changed pick-up / delivery while the order is still open
-    if (before.returnMode !== order.returnMode && order.status !== "paid") {
+    if (before.returnMode !== order.returnMode && isOpenStatus(order.status)) {
         const roles = ["admin", "staff"];
 
         if (order.status === "processing" || order.status === "ready") roles.push("logistics");
@@ -949,7 +1013,7 @@ app.get("/orders", async (req, res) => {
         // client's CURRENT pin, so logistics (and everyone else) always sees where the
         // client is now, even if the pin was set or moved after the order was placed.
         const customerIds = orders
-            .filter(function (o) { return o.status !== "paid"; })
+            .filter(function (o) { return isOpenStatus(o.status); })
             .map(function (o) { return o.customerId; });
 
         const owners = await User.find(
@@ -964,7 +1028,7 @@ app.get("/orders", async (req, res) => {
             const plain = order.toObject();
             const owner = pins[String(order.customerId)];
 
-            if (order.status !== "paid" && owner &&
+            if (isOpenStatus(order.status) && owner &&
                 owner.latitude != null && owner.longitude != null) {
                 plain.latitude = owner.latitude;
                 plain.longitude = owner.longitude;
@@ -1103,8 +1167,41 @@ app.patch("/orders/:id", async (req, res) => {
             "processedBy",
             "pickedUpBy",
             "deliveredBy",
-            "payment"
+            "payment",
+            "declinedBy",
+            "declineReason",
+            "cancelledBy",
+            "cancelReason"
         ];
+
+        // declined / cancelled orders are closed for good
+        if (before.status === "declined" || before.status === "cancelled") {
+            return res.status(409).json({
+                message: "This order is already " + before.status + " and can no longer be changed"
+            });
+        }
+
+        const nextStatus = req.body.status;
+
+        if (nextStatus === "declined") {
+            if (before.status !== "request") {
+                return res.status(409).json({
+                    message: "Only order requests that are not accepted yet can be declined"
+                });
+            }
+
+            req.body.declineReason = cleanReason(req.body.declineReason);
+        }
+
+        if (nextStatus === "cancelled") {
+            if (!canClientCancel(order)) {
+                return res.status(409).json({
+                    message: "This order can no longer be cancelled because the laundry was already collected or weighed. Please contact the shop."
+                });
+            }
+
+            req.body.cancelReason = cleanReason(req.body.cancelReason);
+        }
 
         allowedFields.forEach(function (field) {
             if (req.body[field] !== undefined) {

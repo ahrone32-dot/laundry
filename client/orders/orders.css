@@ -49,6 +49,40 @@
     outline-offset: 2px;
 }
 
+.row-buttons {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.edit-button.cancel-button {
+    background: #FFF1F1;
+    border-color: #F5C6CB;
+    color: #C62F3E;
+}
+
+.edit-button.cancel-button:hover {
+    background: #FFE1E3;
+}
+
+.cancel-reason {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--foam);
+    color: var(--deep);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.cancel-reason:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
 @media (max-width: 600px) {
 
     .page-intro-row .btn {

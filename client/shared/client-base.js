@@ -446,7 +446,7 @@ Object.assign(
         const list = loadOrders();
         const order = list.find(function (o) { return o.id === id && o.customerId === me.id; });
 
-        if (!order || order.status === "paid") return false;
+        if (!order || order.status === "paid" || order.status === "declined" || order.status === "cancelled") return false;
 
         change(order);
         return saveOrders(list);
@@ -1422,7 +1422,9 @@ Object.assign(
         "order-ready": "icon-package-check",
         "order-paid": "icon-circle-check",
         "order-picked-up": "icon-package",
-        "order-delivered": "icon-truck"
+        "order-delivered": "icon-truck",
+        "order-declined": "icon-ban",
+        "order-cancelled": "icon-ban"
     };
 
     // items come from the server: { id, type, title, lead, message, lines, createdAt, read }

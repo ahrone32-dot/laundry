@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderLatest(orders) {
         const body = byId("latestBody");
 
-        const open = orders.filter(function (o) { return o.status !== "paid"; }).sort(function (a, b) {
+        const open = orders.filter(function (o) { return o.status === "request" || o.status === "processing" || o.status === "ready"; }).sort(function (a, b) {
             return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
         });
 

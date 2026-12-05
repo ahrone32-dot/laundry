@@ -523,7 +523,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "return-changed": "icon-pencil",
         "pickup-approved": "icon-package",
         "delivery-ready": "icon-truck",
-        "order-picked-up": "icon-package-check"
+        "order-picked-up": "icon-package-check",
+        "order-cancelled": "icon-ban"
     };
 
     // items come from the server: { id, type, title, lead, message, lines, createdAt, read }
