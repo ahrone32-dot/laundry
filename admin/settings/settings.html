@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhajj Laundry Shop | Settings</title>
+
+    <!-- fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- lucide Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css" rel="stylesheet">
+
+    <!-- stylesheets -->
+    <link href="../admin/dashboard.css" rel="stylesheet">
+    <link href="settings.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- floating background bubbles -->
+    <div aria-hidden="true" class="bubbles">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a class="nav-item" href="../admin/dashboard.html">
+                <span class="nav-icon">
+                    <i class="icon-layout-dashboard"></i>
+                </span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <!-- accounts -->
+            <div class="nav-group" id="accountsGroup">
+
+                <button
+                    class="nav-item nav-toggle"
+                    id="accountsToggle"
+                    type="button"
+                    aria-controls="accountsSubmenu"
+                    aria-expanded="false"
+                >
+                    <span class="nav-icon">
+                        <i class="icon-users"></i>
+                    </span>
+                    <span class="nav-text">Accounts</span>
+                </button>
+
+                <div class="submenu" id="accountsSubmenu">
+                    <div class="submenu-inner">
+
+                        <a class="sub-item" data-role="staff" href="../accounts/staff/staff.html">
+                            <i class="icon-id-card"></i>
+                            <span>Staff</span>
+                        </a>
+
+                        <a class="sub-item" data-role="logistics" href="../accounts/logistics/logistics.html">
+                            <i class="icon-truck"></i>
+                            <span>Logistics</span>
+                        </a>
+
+                        <a class="sub-item" data-role="client" href="../accounts/client/client.html">
+                            <i class="icon-user-round"></i>
+                            <span>Client</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <a class="nav-item" href="../requests/requests.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="icon-clipboard-list"></i>
+                </span>
+                <span class="nav-text">Order Requests</span>
+            </a>
+
+            <a class="nav-item" href="../rewards/rewards.html">
+                <span class="nav-icon">
+                    <i class="icon-gift"></i>
+                </span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a class="nav-item" href="../reports/reports.html">
+                <span class="nav-icon">
+                    <i class="icon-chart-column"></i>
+                </span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a class="nav-item" href="../price/services.html">
+                <span class="nav-icon">
+                    <i class="icon-settings"></i>
+                </span>
+                <span class="nav-text">Services and Pricing</span>
+            </a>
+
+            <a class="nav-item active" href="../settings/settings.html">
+                <span class="nav-icon">
+                    <i class="icon-sliders-horizontal"></i>
+                </span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- main Content -->
+    <main class="main-content">
+
+        <!-- topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Administration</span>
+                    <h1>Settings</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <!-- notifications -->
+                <div class="notif" id="notif">
+
+                    <button
+                        class="notif-button"
+                        id="notifButton"
+                        type="button"
+                        aria-label="Open notifications"
+                        aria-controls="notifMenu"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+
+                            <button class="notif-markall" id="notifMarkAll" type="button">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+                </div>
+
+                <!-- profile Dropdown -->
+                <div class="profile" id="profile">
+
+                    <button
+                        class="profile-button"
+                        id="profileButton"
+                        type="button"
+                        aria-label="Open profile menu"
+                        aria-controls="profileMenu"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                    >
+                        <span class="profile-avatar">A</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+
+                            <span class="profile-avatar large">A</span>
+
+                            <div>
+                                <strong>Admin Name</strong>
+                                <span class="profile-role">Administrator</span>
+                            </div>
+
+                        </div>
+
+                        <ul class="profile-details">
+
+                            <li>
+                                <i class="icon-mail"></i>
+
+                                <div>
+                                    <span>Email</span>
+                                    <strong class="profile-email-value">
+                                        admin@rhajjlaundry.com
+                                    </strong>
+                                </div>
+                            </li>
+
+                            <li>
+                                <i class="icon-phone"></i>
+
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong class="profile-contact-value">
+                                        0900 000 0000
+                                    </strong>
+                                </div>
+                            </li>
+
+                            <li>
+                                <i class="icon-map-pin"></i>
+
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+
+                            <li>
+                                <i class="icon-clock"></i>
+
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                        <button class="logout-button" id="logoutButton" role="menuitem" type="button">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- settings Page -->
+        <div class="settings-page">
+
+            <!-- introduction -->
+            <section class="settings-intro">
+
+                <div>
+                    <h2>Account settings</h2>
+
+                    <p class="intro-text">
+                        Manage your administrator profile and login credentials.
+                    </p>
+                </div>
+
+                <div class="settings-private-label">
+                    <i aria-hidden="true" class="icon-shield-check"></i>
+                    <span>Administrator account</span>
+                </div>
+
+            </section>
+
+            <div class="settings-grid">
+
+                <!-- personal Information -->
+                <section class="settings-card profile-settings" aria-labelledby="profileSettingsTitle">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i aria-hidden="true" class="icon-user-round-cog"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="profileSettingsTitle">Personal information</h3>
+
+                            <p>
+                                Update the name, contact number, and email address associated with your account.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="profileForm" novalidate>
+
+                        <div class="settings-fields">
+
+                            <!-- full Name -->
+                            <div class="settings-field">
+
+                                <label for="adminName">Full name</label>
+
+                                <input
+                                    type="text"
+                                    id="adminName"
+                                    name="name"
+                                    autocomplete="name"
+                                    maxlength="80"
+                                    minlength="2"
+                                    placeholder="Enter your full name"
+                                    value="Admin Name"
+                                    required
+                                >
+
+                                <small class="field-hint">
+                                    This name will appear in the administrator profile.
+                                </small>
+
+                            </div>
+
+                            <!-- contact Number -->
+                            <div class="settings-field">
+
+                                <label for="adminContact">Contact number</label>
+
+                                <div class="input-with-icon">
+
+                                    <i aria-hidden="true" class="icon-phone"></i>
+
+                                    <input
+                                        type="tel"
+                                        id="adminContact"
+                                        name="contact"
+                                        autocomplete="tel"
+                                        inputmode="tel"
+                                        maxlength="20"
+                                        placeholder="Enter your contact number"
+                                        value="0900 000 0000"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small class="field-hint">
+                                    Enter a valid contact number, including your country or area code when needed.
+                                </small>
+
+                            </div>
+
+                            <!-- email -->
+                            <div class="settings-field field-full">
+
+                                <label for="adminEmail">Email address</label>
+
+                                <div class="input-with-icon">
+
+                                    <i aria-hidden="true" class="icon-mail"></i>
+
+                                    <input
+                                        type="email"
+                                        id="adminEmail"
+                                        name="email"
+                                        autocomplete="email"
+                                        maxlength="120"
+                                        placeholder="name@example.com"
+                                        value="admin@rhajjlaundry.com"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small class="field-hint">
+                                    Use an email address you can access.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="settings-form-footer">
+
+                            <p class="settings-inline-note" id="profileStatus" aria-live="polite">
+                                Changes are saved in this browser preview.
+                            </p>
+
+                            <button class="settings-button primary-button" type="submit">
+                                <i aria-hidden="true" class="icon-save"></i>
+                                <span>Save changes</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- change Password -->
+                <section class="settings-card password-settings" aria-labelledby="passwordSettingsTitle">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon security-icon">
+                            <i aria-hidden="true" class="icon-lock-keyhole"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="passwordSettingsTitle">Change password</h3>
+
+                            <p>
+                                Choose a strong password to help protect your administrator account.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="passwordForm" novalidate>
+
+                        <div class="settings-fields password-fields">
+
+                            <!-- current Password -->
+                            <div class="settings-field field-full">
+
+                                <label for="currentPassword">Current password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="currentPassword"
+                                        name="currentPassword"
+                                        autocomplete="current-password"
+                                        placeholder="Enter current password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="currentPassword"
+                                        aria-label="Show current password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- new Password -->
+                            <div class="settings-field field-full">
+
+                                <label for="newPassword">New password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        name="newPassword"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        placeholder="Enter new password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="newPassword"
+                                        aria-label="Show new password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                                <div class="password-strength" aria-live="polite">
+
+                                    <div class="strength-track">
+                                        <span id="strengthFill"></span>
+                                    </div>
+
+                                    <span id="strengthLabel">Enter a new password</span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- confirm password -->
+                            <div class="settings-field field-full">
+
+                                <label for="confirmPassword">Confirm new password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        placeholder="Re-enter new password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="confirmPassword"
+                                        aria-label="Show confirmation password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- password requirements -->
+                        <div class="password-guidance">
+
+                            <strong>Password requirements</strong>
+
+                            <ul>
+                                <li>At least 8 characters</li>
+                                <li>At least one uppercase and one lowercase letter</li>
+                                <li>At least one number</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="settings-form-footer password-footer">
+
+                            <p class="settings-inline-note" id="passwordStatus" aria-live="polite">
+                                Password updates require secure server-side authentication.
+                            </p>
+
+                            <button class="settings-button primary-button" type="submit">
+                                <i aria-hidden="true" class="icon-shield-check"></i>
+                                <span>Update password</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+        </div>
+
+        <!-- toast notification -->
+        <div class="settings-toast" id="settingsToast" role="status" aria-live="polite" hidden>
+
+            <i aria-hidden="true" class="icon-circle-check"></i>
+
+            <span id="settingsToastMessage"></span>
+
+        </div>
+
+    </main>
+
+    <!-- scripts -->
+    <script src="../admin/dashboard.js"></script>
+    <script src="settings.js"></script>
+
+</body>
+</html>

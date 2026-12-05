@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Admin Dashboard</title>
+
+    <!-- Fonts: Fredoka (rounded, bubbly like the logo) + Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Floating background bubbles -->
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+
+            <!-- ACCOUNTS (expands to Staff / Logistics / Client) -->
+
+            <div class="nav-group" id="accountsGroup">
+
+                <button
+                    type="button"
+                    class="nav-item nav-toggle"
+                    id="accountsToggle"
+                    aria-expanded="false"
+                    aria-controls="accountsSubmenu"
+                >
+                    <span class="nav-icon"><i class="icon-users"></i></span>
+                    <span class="nav-text">Accounts</span>
+                    <span class="nav-chevron"><i class="icon-chevron-down"></i></span>
+                </button>
+
+                <div class="submenu" id="accountsSubmenu">
+                    <div class="submenu-inner">
+
+                        <a href="accounts.html?role=staff" class="sub-item" data-role="staff">
+                            <i class="icon-id-card"></i>
+                            <span>Staff</span>
+                        </a>
+
+                        <a href="accounts.html?role=logistics" class="sub-item" data-role="logistics">
+                            <i class="icon-truck"></i>
+                            <span>Logistics</span>
+                        </a>
+
+                        <a href="accounts.html?role=client" class="sub-item" data-role="client">
+                            <i class="icon-user-round"></i>
+                            <span>Client</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-shopping-bag"></i></span>
+                <span class="nav-text">Orders</span>
+            </a>
+
+            <a href="rewards.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-gift"></i></span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-settings"></i></span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Administration</span>
+                    <h1>Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <!-- Profile -->
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">A</span>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">A</span>
+                            <div>
+                                <strong>Admin Name</strong>
+                                <span class="profile-role">Administrator</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong>admin@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong>0900 000 0000</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard">
+
+            <!-- Intro -->
+
+            <section class="dashboard-intro">
+                <h2>Business overview</h2>
+                <p class="intro-text">Monitor your laundry operations at a glance.</p>
+            </section>
+
+
+            <!-- KPI cards -->
+
+            <section class="kpi-grid">
+
+                <article class="kpi-card kpi-revenue">
+                    <div class="kpi-header">
+                        <div class="kpi-icon"><i class="icon-wallet"></i></div>
+                        <span class="kpi-period">Today</span>
+                    </div>
+                    <div class="kpi-main">
+                        <span class="kpi-value">₱450</span>
+                        <span class="kpi-label">Today's revenue</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card kpi-orders">
+                    <div class="kpi-header">
+                        <div class="kpi-icon"><i class="icon-shopping-bag"></i></div>
+                        <span class="kpi-period">Active</span>
+                    </div>
+                    <div class="kpi-main">
+                        <span class="kpi-value">78</span>
+                        <span class="kpi-label">Active orders</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card kpi-logistics">
+                    <div class="kpi-header">
+                        <div class="kpi-icon"><i class="icon-truck"></i></div>
+                        <span class="kpi-period">Pending</span>
+                    </div>
+                    <div class="kpi-main">
+                        <span class="kpi-value">14</span>
+                        <span class="kpi-label">Pending logistics requests</span>
+                    </div>
+                    <div class="logistics-breakdown">
+                        <div class="logistics-item">
+                            <span>Pickup</span>
+                            <strong>8</strong>
+                        </div>
+                        <div class="logistics-item">
+                            <span>Delivery</span>
+                            <strong>6</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kpi-card kpi-clients">
+                    <div class="kpi-header">
+                        <div class="kpi-icon"><i class="icon-users"></i></div>
+                        <span class="kpi-period">Clients</span>
+                    </div>
+                    <div class="kpi-main">
+                        <span class="kpi-value">583</span>
+                        <span class="kpi-label">Total registered clients</span>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- Popular services -->
+
+            <section class="analytics-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Popular services</h2>
+                        <p class="intro-text">Total orders for each laundry service.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <article class="service-card" data-count="142">
+
+                        <div class="service-icon wash-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                                <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M8 7h.01M11 7h.01M15 7h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M10 13c.6-1 1.6-1.4 2.6-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Wash &amp; Fold</h3>
+                            <div class="service-count">142</div>
+                            <span class="service-orders">Total orders</span>
+
+                            <div class="service-meter" aria-hidden="true">
+                                <span class="service-meter-fill"></span>
+                            </div>
+                            <span class="service-share"></span>
+                        </div>
+
+                    </article>
+
+                    <article class="service-card" data-count="67">
+
+                        <div class="service-icon dry-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 6a2 2 0 1 1 2 2c-1.1 0-2 .9-2 2v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M12 11 3.5 17a1.2 1.2 0 0 0 .7 2.2h15.6a1.2 1.2 0 0 0 .7-2.2L12 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Dry Clean</h3>
+                            <div class="service-count">67</div>
+                            <span class="service-orders">Total orders</span>
+
+                            <div class="service-meter" aria-hidden="true">
+                                <span class="service-meter-fill"></span>
+                            </div>
+                            <span class="service-share"></span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

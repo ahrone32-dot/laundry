@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Rhajj Laundry Shop | Orders</title>
+
+    <!-- Fonts: Fredoka (headings) + Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <!-- shared base (sidebar, header), then the client base, then this page -->
+    <link rel="stylesheet" href="../../admin/admin/dashboard.css">
+    <link rel="stylesheet" href="../shared/client-base.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+
+<body data-page="orders">
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+
+    <!-- sidebar (computer). The links are filled in by client-base.js -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Main navigation"></nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <div class="page-title">
+                    <span>Client</span>
+                    <h1>Orders</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <!-- profile (filled in by client-base.js) -->
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">C</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">C</span>
+                            <div>
+                                <strong id="profileName">Client</strong>
+                                <span class="profile-role">Client</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong id="profileEmail">No email added</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong id="profileContact">-</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-id-card"></i>
+                                <div>
+                                    <span>Client ID</span>
+                                    <strong id="profileClientId">-</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard">
+
+            <div class="page-intro-row">
+                <section class="dashboard-intro">
+                    <h2>My orders</h2>
+                    <p class="intro-text">Follow your laundry from request to ready.</p>
+                </section>
+
+                <button type="button" class="btn btn-primary" id="addOrderButton">
+                    <i class="icon-plus"></i><span>Add order</span>
+                </button>
+            </div>
+
+
+            <!-- 1. requests the shop has not accepted yet -->
+            <section class="card table-card" aria-labelledby="requestsTitle">
+
+                <header class="card-head">
+                    <div class="card-icon"><i class="icon-send"></i></div>
+                    <div>
+                        <h3 id="requestsTitle">Order requests</h3>
+                        <p>Waiting for the shop to accept.</p>
+                    </div>
+                    <span class="count-pill" id="requestsCount">0</span>
+                </header>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order no.</th>
+                                <th>Client</th>
+                                <th>Contact</th>
+                                <th>Location</th>
+                                <th>Pick-up requested</th>
+                                <th>Status</th>
+                                <th class="right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="requestsEmpty" hidden>
+                    <i class="icon-send"></i>
+                    <strong>No requests waiting</strong>
+                    <span>Tap Add order to send a new request to the shop.</span>
+                </div>
+
+            </section>
+
+
+            <!-- 2. accepted orders -->
+            <section class="card table-card" aria-labelledby="ordersTitle">
+
+                <header class="card-head">
+                    <div class="card-icon"><i class="icon-washing-machine"></i></div>
+                    <div>
+                        <h3 id="ordersTitle">Laundry orders</h3>
+                        <p>Accepted by the shop and being washed. Weight and price appear after weighing.</p>
+                    </div>
+                    <span class="count-pill" id="ordersCount">0</span>
+                </header>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order no.</th>
+                                <th>Client</th>
+                                <th>Pick-up or delivery</th>
+                                <th>Weight</th>
+                                <th>Price</th>
+                                <th class="right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="ordersEmpty" hidden>
+                    <i class="icon-washing-machine"></i>
+                    <strong>No accepted orders yet</strong>
+                    <span>Once the shop accepts a request, it moves here until it is finished.</span>
+                </div>
+
+            </section>
+
+
+            <!-- 3. finished by the shop (staff pressed Done): ready for pick-up or delivery -->
+            <section class="card table-card" aria-labelledby="readyTitle">
+
+                <header class="card-head">
+                    <div class="card-icon"><i class="icon-package-check"></i></div>
+                    <div>
+                        <h3 id="readyTitle">Ready for pick-up or delivery</h3>
+                        <p>Washed, folded and weighed. Paid orders move to Reports.</p>
+                    </div>
+                    <span class="count-pill" id="readyCount">0</span>
+                </header>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order no.</th>
+                                <th>Client</th>
+                                <th>Pick-up or delivery</th>
+                                <th>Weight</th>
+                                <th>Price</th>
+                                <th class="right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="readyBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="readyEmpty" hidden>
+                    <i class="icon-package-check"></i>
+                    <strong>Nothing ready yet</strong>
+                    <span>When the shop finishes your laundry, it appears here until it is paid.</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- floating navigation for phones. The links are filled in by client-base.js -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"></nav>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- change pick-up or delivery -->
+    <div class="backdrop" id="editBackdrop" hidden>
+        <form class="modal" id="editForm" role="dialog" aria-modal="true" aria-labelledby="editTitle" novalidate>
+
+            <header class="modal-head">
+                <div class="card-icon"><i class="icon-pencil"></i></div>
+                <div>
+                    <h3 id="editTitle">Change order</h3>
+                    <p id="editSubtitle">Choose how you want your laundry back.</p>
+                </div>
+                <button type="button" class="icon-btn" id="editClose" aria-label="Close"><i class="icon-x"></i></button>
+            </header>
+
+            <div class="modal-body">
+                <div class="field">
+                    <span class="label" id="editModeLabel">When it is done</span>
+                    <div class="choices" role="radiogroup" aria-labelledby="editModeLabel">
+                        <label class="choice">
+                            <input type="radio" name="editMode" value="pick-up">
+                            <span><i class="icon-store"></i>I will pick it up at the shop</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="editMode" value="delivery">
+                            <span><i class="icon-truck"></i>Deliver it to my address</span>
+                        </label>
+                    </div>
+                </div>
+                <p class="field-hint" style="margin-top:14px">The shop and our riders see your change right away.</p>
+            </div>
+
+            <footer class="modal-foot">
+                <button type="button" class="btn btn-ghost" id="editCancel">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="icon-check"></i><span>Save change</span></button>
+            </footer>
+
+        </form>
+    </div>
+
+    <!-- dashboard.js (shared sidebar and header behavior) and client-base.js must load first -->
+    <script src="../../admin/admin/dashboard.js"></script>
+    <script src="../shared/client-base.js"></script>
+    <script src="orders.js"></script>
+
+</body>
+
+</html>

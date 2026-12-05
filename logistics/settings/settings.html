@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Logistics Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="../../admin/admin/dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="../shared/logistics.css">
+</head>
+
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- sidebar (logistics) -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="../pickDeliver/pickupDeliver.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-truck"></i></span>
+                <span class="nav-text">Pick up and delivery</span>
+            </a>
+
+            <a href="../dashboard/dashboard.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="../reports/reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="settings.html" class="nav-item active" aria-current="page">
+                <span class="nav-icon"><i class="icon-settings"></i></span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <!-- header (identical on every logistics page except the title) -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Logistics</span>
+                    <h1>Settings</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <div class="notif" id="notif">
+
+                    <button
+                        type="button"
+                        class="notif-button"
+                        id="notifButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notifMenu"
+                        aria-label="Open notifications"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-markall" id="notifMarkAll">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">R</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">R</span>
+                            <div>
+                                <strong>Rico Manzano</strong>
+                                <span class="profile-role">Logistics</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong class="profile-email-value">rico.m@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong class="profile-contact-value">0919 745 3308</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- settings Page -->
+        <div class="settings-page">
+
+            <!-- introduction -->
+            <section class="settings-intro">
+
+                <div>
+                    <h2>Account settings</h2>
+
+                    <p class="intro-text">
+                        Manage your logistics profile and login credentials.
+                    </p>
+                </div>
+
+                <div class="settings-private-label">
+                    <i aria-hidden="true" class="icon-shield-check"></i>
+                    <span>Logistics account</span>
+                </div>
+
+            </section>
+
+            <div class="settings-grid">
+
+                <!-- personal Information -->
+                <section class="settings-card profile-settings" aria-labelledby="profileSettingsTitle">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i aria-hidden="true" class="icon-user-round-cog"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="profileSettingsTitle">Personal information</h3>
+
+                            <p>
+                                Update the name, contact number, and email address associated with your account.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="profileForm" novalidate>
+
+                        <div class="settings-fields">
+
+                            <!-- full Name -->
+                            <div class="settings-field">
+
+                                <label for="logisticsName">Full name</label>
+
+                                <input
+                                    type="text"
+                                    id="logisticsName"
+                                    name="name"
+                                    autocomplete="name"
+                                    maxlength="80"
+                                    minlength="2"
+                                    placeholder="Enter your full name"
+                                    value=""
+                                    required
+                                >
+
+                                <small class="field-hint">
+                                    This name is recorded as &quot;Picked up by&quot; and &quot;Delivered by&quot; on the orders you handle.
+                                </small>
+
+                            </div>
+
+                            <!-- contact Number -->
+                            <div class="settings-field">
+
+                                <label for="logisticsContact">Contact number</label>
+
+                                <div class="input-with-icon">
+
+                                    <i aria-hidden="true" class="icon-phone"></i>
+
+                                    <input
+                                        type="tel"
+                                        id="logisticsContact"
+                                        name="contact"
+                                        autocomplete="tel"
+                                        inputmode="tel"
+                                        maxlength="20"
+                                        placeholder="Enter your contact number"
+                                        value="0919 222 3045"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small class="field-hint">
+                                    Enter a valid contact number, including your country or area code when needed.
+                                </small>
+
+                            </div>
+
+                            <!-- email -->
+                            <div class="settings-field field-full">
+
+                                <label for="logisticsEmail">Email address</label>
+
+                                <div class="input-with-icon">
+
+                                    <i aria-hidden="true" class="icon-mail"></i>
+
+                                    <input
+                                        type="email"
+                                        id="logisticsEmail"
+                                        name="email"
+                                        autocomplete="email"
+                                        maxlength="120"
+                                        placeholder="name@example.com"
+                                        value="liza.b@rhajjlaundry.com"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small class="field-hint">
+                                    Use an email address you can access.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="settings-form-footer">
+
+                            <p class="settings-inline-note" id="profileStatus" aria-live="polite">
+                                Changes are saved in this browser preview.
+                            </p>
+
+                            <button class="settings-button primary-button" type="submit">
+                                <i aria-hidden="true" class="icon-save"></i>
+                                <span>Save changes</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- change Password -->
+                <section class="settings-card password-settings" aria-labelledby="passwordSettingsTitle">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon security-icon">
+                            <i aria-hidden="true" class="icon-lock-keyhole"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="passwordSettingsTitle">Change password</h3>
+
+                            <p>
+                                Choose a strong password to help protect your logistics account.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="passwordForm" novalidate>
+
+                        <div class="settings-fields password-fields">
+
+                            <!-- current Password -->
+                            <div class="settings-field field-full">
+
+                                <label for="currentPassword">Current password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="currentPassword"
+                                        name="currentPassword"
+                                        autocomplete="current-password"
+                                        placeholder="Enter current password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="currentPassword"
+                                        aria-label="Show current password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- new Password -->
+                            <div class="settings-field field-full">
+
+                                <label for="newPassword">New password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        name="newPassword"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        placeholder="Enter new password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="newPassword"
+                                        aria-label="Show new password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                                <div class="password-strength" aria-live="polite">
+
+                                    <div class="strength-track">
+                                        <span id="strengthFill"></span>
+                                    </div>
+
+                                    <span id="strengthLabel">Enter a new password</span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- confirm password -->
+                            <div class="settings-field field-full">
+
+                                <label for="confirmPassword">Confirm new password</label>
+
+                                <div class="password-input-wrap">
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        placeholder="Re-enter new password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="password-toggle"
+                                        type="button"
+                                        data-toggle-password="confirmPassword"
+                                        aria-label="Show confirmation password"
+                                        aria-pressed="false"
+                                    >
+                                        <i aria-hidden="true" class="icon-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- password requirements -->
+                        <div class="password-guidance">
+
+                            <strong>Password requirements</strong>
+
+                            <ul>
+                                <li>At least 8 characters</li>
+                                <li>At least one uppercase and one lowercase letter</li>
+                                <li>At least one number</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="settings-form-footer password-footer">
+
+                            <p class="settings-inline-note" id="passwordStatus" aria-live="polite">
+                                Your new password is saved securely and works the next time you log in.
+                            </p>
+
+                            <button class="settings-button primary-button" type="submit">
+                                <i aria-hidden="true" class="icon-shield-check"></i>
+                                <span>Update password</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+        </div>
+
+        <!-- toast notification -->
+        <div class="settings-toast" id="settingsToast" role="status" aria-live="polite" hidden>
+
+            <i aria-hidden="true" class="icon-circle-check"></i>
+
+            <span id="settingsToastMessage"></span>
+
+        </div>
+
+    </main>
+
+
+    <!-- dashboard.js MUST be loaded on every page: it runs the sidebar, the
+         notification bell, the profile menu and the sticky header, and it holds
+         the account calls (window.rhajjAccountApi) that settings.js uses. -->
+    <script src="../../admin/admin/dashboard.js"></script>
+    <script src="../shared/logistics-profile.js"></script>
+    <script src="settings.js"></script>
+
+</body>
+
+</html>

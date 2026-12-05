@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Services and Pricing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="../admin/dashboard.css">
+    <link rel="stylesheet" href="services.css">
+</head>
+
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="../admin/dashboard.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <div class="nav-group" id="accountsGroup">
+
+                <button
+                    type="button"
+                    class="nav-item nav-toggle"
+                    id="accountsToggle"
+                    aria-expanded="false"
+                    aria-controls="accountsSubmenu"
+                >
+                    <span class="nav-icon"><i class="icon-users"></i></span>
+                    <span class="nav-text">Accounts</span>
+                </button>
+
+                <div class="submenu" id="accountsSubmenu">
+                    <div class="submenu-inner">
+
+                        <a href="../accounts/staff/staff.html" class="sub-item" data-role="staff">
+                            <i class="icon-id-card"></i>
+                            <span>Staff</span>
+                        </a>
+
+                        <a href="../accounts/logistics/logistics.html" class="sub-item" data-role="logistics">
+                            <i class="icon-truck"></i>
+                            <span>Logistics</span>
+                        </a>
+
+                        <a href="../accounts/client/client.html" class="sub-item" data-role="client">
+                            <i class="icon-user-round"></i>
+                            <span>Client</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="../requests/requests.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-clipboard-list"></i></span>
+                <span class="nav-text">Order Requests</span>
+            </a>
+
+            <a href="../rewards/rewards.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-gift"></i></span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a href="../reports/reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="services.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-sliders-horizontal"></i></span>
+                <span class="nav-text">Services and Pricing</span>
+            </a>
+
+            <a href="../settings/settings.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="icon-settings"></i>
+                </span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <!-- HEADER  (identical on every page except the title) -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>System</span>
+                    <h1>Services and Pricing</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <div class="notif" id="notif">
+
+                    <button
+                        type="button"
+                        class="notif-button"
+                        id="notifButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notifMenu"
+                        aria-label="Open notifications"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-markall" id="notifMarkAll">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">A</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">A</span>
+                            <div>
+                                <strong>Admin Name</strong>
+                                <span class="profile-role">Administrator</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong>admin@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong>0900 000 0000</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- page content -->
+
+        <div class="dashboard services-page">
+
+            <section class="dashboard-intro">
+                <h2>Services and pricing</h2>
+                <p class="intro-text">
+                    Manage what Rhajj Laundry Shop offers, what it costs, when it is open, and the shop rules.
+                </p>
+            </section>
+
+            <div class="notice">
+                <i class="icon-eye"></i>
+                <span>Everything on this page is shown to clients on their page: the service picture, prices, operating hours, and shop rules.</span>
+            </div>
+
+
+            <!-- services -->
+
+            <section class="block" aria-labelledby="servicesHeading">
+
+                <div class="block-head">
+                    <div>
+                        <h3 id="servicesHeading">Service</h3>
+                        <p>Edit the details, pricing, and picture of Wash &amp; Fold.</p>
+                    </div>
+                </div>
+
+                <div class="service-grid" id="serviceGrid"></div>
+
+            </section>
+
+
+            <!-- operating hours -->
+
+            <section class="block" aria-labelledby="hoursHeading">
+
+                <div class="block-head">
+                    <div>
+                        <h3 id="hoursHeading">Operating hours</h3>
+                        <p>When the shop is open for walk-ins, pick-ups, and deliveries.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-sm" id="editHoursButton">
+                        <i class="icon-pencil"></i>
+                        <span>Edit hours</span>
+                    </button>
+                </div>
+
+                <div class="hours-card">
+
+                    <div class="hours-main">
+                        <span class="hours-icon"><i class="icon-clock"></i></span>
+                        <ul class="hours-list" id="hoursList"></ul>
+                    </div>
+
+                    <div class="hours-side">
+                        <div class="hours-status" id="hoursStatus" role="status"></div>
+                        <div class="day-chips" id="dayChips" aria-label="Days of the week"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- shop rules -->
+
+            <section class="block" aria-labelledby="rulesHeading">
+
+                <div class="block-head">
+                    <div>
+                        <h3 id="rulesHeading">Shop rules <span class="count-chip" id="rulesCount">0</span></h3>
+                        <p>Rules and policies clients should know before ordering.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-sm" id="addRuleButton">
+                        <i class="icon-plus"></i>
+                        <span>Add rule</span>
+                    </button>
+                </div>
+
+                <div class="rules-card">
+
+                    <ol class="rules-list" id="rulesList"></ol>
+
+                    <div class="empty-rules" id="rulesEmpty" hidden>
+                        <i class="icon-scroll-text"></i>
+                        <strong>No rules yet</strong>
+                        <span>Use the Add rule button to write the first one.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- EDIT SERVICE MODAL -->
+
+    <div class="modal-backdrop" id="svcBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="svcModalTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-pencil"></i></span>
+
+                <div>
+                    <h2 id="svcModalTitle">Edit service</h2>
+                    <p>Changes are shown to clients once saved.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="svcClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="svcForm" novalidate>
+
+                <!-- picture -->
+
+                <div class="upload">
+
+                    <div class="upload-preview" id="imagePreview" aria-label="Service picture preview"></div>
+
+                    <div class="upload-side">
+                        <strong>Service picture</strong>
+                        <span>JPG, PNG or WebP, up to 5 MB. You can also drop a picture on the preview.</span>
+
+                        <div class="upload-actions">
+                            <button type="button" class="btn btn-ghost btn-sm" id="uploadButton">
+                                <i class="icon-upload"></i>
+                                <span>Upload picture</span>
+                            </button>
+
+                            <button type="button" class="btn btn-ghost btn-sm" id="removeImage">
+                                <i class="icon-trash-2"></i>
+                                <span>Remove</span>
+                            </button>
+                        </div>
+
+                        <span class="field-error" id="imageError"></span>
+                    </div>
+
+                    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+
+                </div>
+
+
+                <!-- details -->
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="svcName">Service name</label>
+                        <input type="text" id="svcName" maxlength="40" autocomplete="off">
+                        <span class="field-error" id="svcNameError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="svcTurnaround">Estimated turnaround</label>
+                        <input type="text" id="svcTurnaround" maxlength="30" placeholder="e.g. 1 to 2 days" autocomplete="off">
+                        <span class="field-error" id="svcTurnaroundError"></span>
+                    </div>
+
+                    <div class="field field-wide">
+                        <label for="svcDescription">Description</label>
+                        <textarea id="svcDescription" rows="3" maxlength="220" placeholder="What clients get with this service"></textarea>
+                        <span class="field-error" id="svcDescriptionError"></span>
+                    </div>
+
+                    <label class="switch-row field-wide" for="svcAvailable">
+                        <span>
+                            <strong>Available to clients</strong>
+                            <em>Turn off to stop clients from choosing this service.</em>
+                        </span>
+                        <input type="checkbox" id="svcAvailable" class="switch">
+                    </label>
+
+                </div>
+
+
+                <!-- pricing -->
+
+                <div class="prices-editor">
+
+                    <div class="section-title">
+                        <span class="section-icon"><i class="icon-tags"></i></span>
+                        <div>
+                            <strong>Pricing</strong>
+                            <span>List each load or item type with its price.</span>
+                        </div>
+                    </div>
+
+                    <div class="price-head" aria-hidden="true">
+                        <span>Item or load</span>
+                        <span>Price</span>
+                        <span>Per</span>
+                        <span></span>
+                    </div>
+
+                    <div id="priceRows"></div>
+
+                    <span class="field-error" id="priceError"></span>
+
+                    <button type="button" class="btn btn-ghost btn-sm" id="addPrice">
+                        <i class="icon-plus"></i>
+                        <span>Add price</span>
+                    </button>
+
+                </div>
+
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="svcCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDIT OPERATING HOURS MODAL -->
+
+    <div class="modal-backdrop" id="hoursBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hoursModalTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-clock"></i></span>
+
+                <div>
+                    <h2 id="hoursModalTitle">Edit operating hours</h2>
+                    <p>Clients will see these hours on their page.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="hoursClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="hoursForm" novalidate>
+
+                <div class="hours-tools">
+                    <button type="button" class="btn btn-ghost btn-sm" id="sameHours">
+                        <i class="icon-copy"></i>
+                        <span>Use Monday's hours for every day</span>
+                    </button>
+                </div>
+
+                <div class="hours-rows" id="hoursRows"></div>
+
+                <span class="field-error" id="hoursError"></span>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="hoursCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save hours</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD / EDIT RULE MODAL -->
+
+    <div class="modal-backdrop" id="ruleBackdrop" hidden>
+
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ruleModalTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-scroll-text"></i></span>
+
+                <div>
+                    <h2 id="ruleModalTitle">Add rule</h2>
+                    <p>Clients will see this on their page.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="ruleClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="ruleForm" novalidate>
+
+                <div class="form-grid">
+
+                    <div class="field field-wide">
+                        <label for="ruleTitle">Rule title</label>
+                        <input type="text" id="ruleTitle" maxlength="60" placeholder="e.g. Minimum weight" autocomplete="off">
+                        <span class="field-error" id="ruleTitleError"></span>
+                    </div>
+
+                    <div class="field field-wide">
+                        <label for="ruleDetails">Details <em>(optional)</em></label>
+                        <textarea id="ruleDetails" rows="4" maxlength="300" placeholder="Explain the rule in a sentence or two"></textarea>
+                        <span class="field-error" id="ruleDetailsError"></span>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="ruleCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="ruleSubmit">Add rule</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- toast -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- dashboard.js MUST be loaded on every page: it runs the sidebar,
+         Accounts dropdown, notification bell, profile menu and sticky header.
+         Adjust the path (e.g. ../js/dashboard.js) to where the file really is. -->
+    <script src="../admin/dashboard.js"></script>
+    <script src="services.js"></script>
+
+</body>
+
+</html>

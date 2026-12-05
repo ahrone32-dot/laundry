@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Rewards</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="../admin/dashboard.css">
+    <link rel="stylesheet" href="rewards.css">
+</head>
+
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="../admin/dashboard.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <div class="nav-group" id="accountsGroup">
+
+                <button
+                    type="button"
+                    class="nav-item nav-toggle"
+                    id="accountsToggle"
+                    aria-expanded="false"
+                    aria-controls="accountsSubmenu"
+                >
+                    <span class="nav-icon"><i class="icon-users"></i></span>
+                    <span class="nav-text">Accounts</span>
+                </button>
+
+                <div class="submenu" id="accountsSubmenu">
+                    <div class="submenu-inner">
+
+                        <a href="../accounts/staff/staff.html" class="sub-item" data-role="staff">
+                            <i class="icon-id-card"></i>
+                            <span>Staff</span>
+                        </a>
+
+                        <a href="../accounts/logistics/logistics.html" class="sub-item" data-role="logistics">
+                            <i class="icon-truck"></i>
+                            <span>Logistics</span>
+                        </a>
+
+                        <a href="../accounts/client/client.html" class="sub-item" data-role="client">
+                            <i class="icon-user-round"></i>
+                            <span>Client</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="../requests/requests.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-clipboard-list"></i></span>
+                <span class="nav-text">Order Requests</span>
+            </a>
+
+            <a href="rewards.html" class="nav-item active">
+                <span class="nav-icon"><i class="icon-gift"></i></span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a href="../reports/reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="../price/services.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-sliders-horizontal"></i></span>
+                <span class="nav-text">Services and Pricing</span>
+            </a>
+
+            <a href="../settings/settings.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="icon-settings"></i>
+                </span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <!-- HEADER  (identical on every page except the title) -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Administration</span>
+                    <h1>Rewards</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <div class="notif" id="notif">
+
+                    <button
+                        type="button"
+                        class="notif-button"
+                        id="notifButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notifMenu"
+                        aria-label="Open notifications"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-markall" id="notifMarkAll">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">A</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">A</span>
+                            <div>
+                                <strong>Admin Name</strong>
+                                <span class="profile-role">Administrator</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong>admin@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong>0900 000 0000</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- page content -->
+
+        <div class="dashboard rewards-page">
+
+            <section class="dashboard-intro">
+                <h2>Loyalty rewards</h2>
+                <p class="intro-text">
+                    Track each client's stamps and completed loyalty cards.
+                </p>
+            </section>
+
+            <div class="notice">
+                <i class="icon-gift"></i>
+                <span>
+                    <strong>How it works:</strong>
+                    Each completed paid laundry transaction earns 1 stamp. After 9 stamps,
+                    the 10th transaction is a free wash of up to 5 kg, claimed on the spot.
+                </span>
+            </div>
+
+
+            <!-- toolbar: search, sort, refresh -->
+
+            <section class="toolbar" aria-label="Search and sort clients">
+
+                <div class="search-box">
+                    <i class="icon-search"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search client name, ID, contact, or free-wash history…"
+                        aria-label="Search clients"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+                        <i class="icon-x"></i>
+                    </button>
+                </div>
+
+                <label class="sort-box">
+                    <i class="icon-arrow-up-down"></i>
+                    <span class="sort-label">Sort by</span>
+                    <select id="sortSelect" aria-label="Sort clients">
+                        <option value="name-asc">Name (A to Z)</option>
+                        <option value="name-desc">Name (Z to A)</option>
+                        <option value="progress-desc">Closest to a free wash</option>
+                        <option value="progress-asc">Fewest stamps on the card</option>
+                        <option value="claims-desc">Most free washes claimed</option>
+                        <option value="recent">Latest stamp</option>
+                    </select>
+                </label>
+
+                <button type="button" class="refresh-button" id="refreshButton">
+                    <i class="icon-refresh-cw"></i>
+                    <span>Refresh</span>
+                </button>
+
+            </section>
+
+
+            <!-- table -->
+
+            <section class="table-card">
+
+                <div class="table-meta">
+                    <span id="resultCount">Showing 0 clients</span>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="accounts-table rewards-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Client</th>
+                                <th scope="col">Stamp progress</th>
+                                <th scope="col">Free washes claimed</th>
+                                <th scope="col">Last stamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="icon-search-x"></i>
+                        <strong>No clients found</strong>
+                        <span>Try a different search.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- stamp history -->
+
+    <div class="modal-backdrop" id="stampBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="stampTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-stamp"></i></span>
+
+                <div>
+                    <h2 id="stampTitle">Stamp history</h2>
+                    <p id="stampSubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="stampClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <div class="card-progress">
+                <div class="cp-text">
+                    <strong id="stampProgressText"></strong>
+                    <span id="stampProgressNote"></span>
+                </div>
+                <div class="progress-bar" aria-hidden="true"><span id="stampBar"></span></div>
+            </div>
+
+            <ol class="stamp-grid" id="stampGrid"></ol>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="stampToCards">
+                    <i class="icon-award"></i>
+                    <span>View completed cards</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="stampDone">Close</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- free wash history -->
+
+    <div class="modal-backdrop" id="cardsBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cardsTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-award"></i></span>
+
+                <div>
+                    <h2 id="cardsTitle">Loyalty card history</h2>
+                    <p id="cardsSubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="cardsClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <div class="cards-summary" id="cardsSummary"></div>
+
+            <div class="cards-list" id="cardsList"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="cardsDone">Close</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- toast -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- dashboard.js MUST be loaded on every page: it runs the sidebar,
+         Accounts dropdown, notification bell, profile menu and sticky header.
+         Adjust the path (e.g. ../js/dashboard.js) to where the file really is. -->
+    <script src="../admin/dashboard.js"></script>
+    <script src="rewards.js"></script>
+
+</body>
+
+</html>

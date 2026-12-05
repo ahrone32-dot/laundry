@@ -1,0 +1,333 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP
+   LOGIN PAGE (all four roles)
+   Colors, page background and bubbles come from ../admin/dashboard.css.
+   This file only adds what the login page needs.
+========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 36px 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 20px 50px rgba(14, 134, 192, 0.14);
+}
+
+/* logo at the center top of the card */
+.card-logo {
+    width: fit-content;
+    margin: 0 auto 20px;
+}
+
+.card-logo img {
+    display: block;
+    height: 84px;
+    width: auto;
+}
+
+.login-card h1 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: var(--abyss);
+}
+
+.login-sub {
+    margin-top: 4px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+#loginForm {
+    margin-top: 26px;
+}
+
+.form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: #FFF1F1;
+    border-radius: var(--radius-small);
+    color: #C62F3E;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* ---------- fields ---------- */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.field > label {
+    color: var(--deep);
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon > i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--ocean);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* 16px text stops phones from zooming in when the field is tapped */
+.input-with-icon input {
+    width: 100%;
+    height: 50px;
+    padding: 0 48px 0 46px;
+    background: var(--foam);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-small);
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.input-with-icon input::placeholder {
+    color: #9AB2C2;
+    font-weight: 600;
+}
+
+.input-with-icon input:focus {
+    background: var(--white);
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(60, 200, 255, 0.16);
+}
+
+.field.invalid input {
+    border-color: #E16B75;
+}
+
+.field-error {
+    color: #C62F3E;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+}
+
+.password-toggle:hover {
+    color: var(--deep);
+    background: var(--cyan-pale);
+}
+
+.password-toggle i {
+    position: static;
+    transform: none;
+    font-size: 19px;
+}
+
+.password-toggle:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* ---------- button ---------- */
+
+.btn {
+    width: 100%;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 6px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.btn i {
+    font-size: 18px;
+}
+
+.btn-primary {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ocean) 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 10px 22px rgba(14, 134, 192, 0.32);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 14px 28px rgba(14, 134, 192, 0.42);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
+}
+
+.spin {
+    animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.login-status {
+    min-height: 0;
+    margin-top: 14px;
+    color: #12864F;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.login-status:empty {
+    display: none;
+}
+
+
+/* ---------- help and preview note ---------- */
+
+.login-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+.login-help i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: var(--ocean);
+    font-size: 17px;
+}
+
+.preview-note {
+    display: grid;
+    gap: 4px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: #FFF4E0;
+    border-radius: var(--radius-small);
+    color: #A86A0C;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.preview-note code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(168, 106, 12, 0.12);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .login-page {
+        align-items: flex-start;
+        padding: 14px 12px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .login-card {
+        padding: 28px 20px 24px;
+        border-radius: 22px;
+    }
+
+    .card-logo img {
+        height: 72px;
+    }
+
+    .login-card h1 {
+        font-size: 26px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spin {
+        animation: none;
+    }
+
+    .btn,
+    .password-toggle,
+    .input-with-icon input {
+        transition: none;
+    }
+
+}

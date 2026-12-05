@@ -1,0 +1,333 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP
+   CLIENT: REPORTS PAGE
+   Layout, tables and menus come from ../../admin/dashboard.css and
+   ../shared/client-base.css. This file only adds what this page needs.
+========================================================= */
+
+/* ---------- summary ---------- */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 10px 24px rgba(14, 134, 192, 0.08);
+}
+
+.summary-card span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.summary-card strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+}
+
+.summary-card strong.split {
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.summary-card strong.split em {
+    font-style: normal;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.summary-card strong.split i {
+    color: var(--text-light);
+    font-style: normal;
+}
+
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 420px;
+}
+
+.search-box > i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: var(--ocean);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 44px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(60, 200, 255, 0.16);
+}
+
+.search-clear {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.search-clear:hover {
+    background: var(--cyan-pale);
+}
+
+.select-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 8px 0 18px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+}
+
+.select-box span {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.select-box select {
+    height: 38px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--deep);
+    font-size: 14px;
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+}
+
+.select-box:focus-within {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(60, 200, 255, 0.16);
+}
+
+#refreshButton,
+#clearFilters {
+    height: 48px;
+}
+
+
+/* ---------- table ---------- */
+
+.meta-line {
+    padding: 16px 24px 14px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.addr-text {
+    display: block;
+    max-width: 260px;
+    line-height: 1.4;
+}
+
+.pay-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pay-pill.cash {
+    background: #E8FAF1;
+    color: #12864F;
+}
+
+.pay-pill.cashless {
+    background: #E6F0FF;
+    color: #2F62C9;
+}
+
+.detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--foam);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.detail-btn:hover,
+.detail-btn[aria-expanded="true"] {
+    background: var(--cyan-pale);
+}
+
+.detail-btn .total-text {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+.detail-btn .cell-sub {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-btn > i {
+    color: var(--text-secondary);
+    transition: transform var(--transition);
+}
+
+.detail-btn[aria-expanded="true"] > i {
+    transform: rotate(180deg);
+}
+
+.detail-btn:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* ---------- floating menu content ---------- */
+
+.fm-line {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.fm-line em {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.fm-line strong {
+    font-family: var(--font-display);
+    color: var(--ocean-dark);
+}
+
+.fm-muted {
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+
+@media (max-width: 1000px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .summary-grid {
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 14px 16px;
+    }
+
+    .summary-card strong {
+        font-size: 21px;
+    }
+
+    .summary-card strong.split {
+        font-size: 14px;
+    }
+
+    .summary-card strong.split em {
+        font-size: 18px;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .select-box {
+        flex: 1 1 calc(50% - 6px);
+    }
+
+    .select-box select {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .detail-btn > i {
+        transition: none;
+    }
+
+}

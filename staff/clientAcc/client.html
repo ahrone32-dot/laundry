@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Client Accounts</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="../../admin/admin/dashboard.css">
+    <!-- Map library (OpenStreetMap tiles). Replace with your GPS/map API when it is ready. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="client.css">
+</head>
+
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- sidebar (staff) -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="../dashboard/dashboard.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="client.html" class="nav-item active">
+                <span class="nav-icon"><i class="icon-users"></i></span>
+                <span class="nav-text">Client accounts</span>
+            </a>
+
+            <a href="../request/requests.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-clipboard-list"></i></span>
+                <span class="nav-text">Order Requests</span>
+            </a>
+
+            <a href="../rewards/rewards.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-gift"></i></span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a href="../reports/reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="../settings/settings.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-settings"></i></span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <!-- header (identical on every staff page except the title) -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Staff</span>
+                    <h1>Client Accounts</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <div class="notif" id="notif">
+
+                    <button
+                        type="button"
+                        class="notif-button"
+                        id="notifButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notifMenu"
+                        aria-label="Open notifications"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-markall" id="notifMarkAll">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">L</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">L</span>
+                            <div>
+                                <strong>Liza Bautista</strong>
+                                <span class="profile-role">Staff</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong class="profile-email-value">liza.b@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong class="profile-contact-value">0919 222 3045</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard accounts-page">
+
+            <section class="dashboard-intro">
+                <h2 id="pageHeading">Client accounts</h2>
+                <p class="intro-text" id="pageIntro">
+                </p>
+            </section>
+
+
+            <!-- Toolbar: search, sort, archive, refresh -->
+
+            <section class="toolbar" aria-label="Search and sort client accounts">
+
+                <div class="search-box">
+                    <i class="icon-search"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search name, username, ID, contact, address…"
+                        aria-label="Search client accounts"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+                        <i class="icon-x"></i>
+                    </button>
+                </div>
+
+                <label class="sort-box">
+                    <i class="icon-arrow-up-down"></i>
+                    <span class="sort-label">Sort by</span>
+                    <select id="sortSelect" aria-label="Sort client accounts">
+                        <option value="newest">Newest added</option>
+                        <option value="oldest">Oldest added</option>
+                        <option value="name-asc">Name (A to Z)</option>
+                        <option value="name-desc">Name (Z to A)</option>
+                        <option value="username-asc">Username (A to Z)</option>
+                        <option value="username-desc">Username (Z to A)</option>
+                        <option value="location-asc">Location (A to Z)</option>
+                    </select>
+                </label>
+
+                <button type="button" class="archive-button" id="archiveButton" aria-pressed="false">
+                    <i class="icon-archive"></i>
+                    <span class="archive-label">Archive</span>
+                    <span class="count-badge" id="archiveCount">0</span>
+                </button>
+
+                <button type="button" class="refresh-button" id="refreshButton">
+                    <i class="icon-refresh-cw"></i>
+                    <span>Refresh</span>
+                </button>
+
+            </section>
+
+
+            <!-- Table -->
+
+            <section class="table-card">
+
+                <div class="table-meta">
+                    <span id="resultCount">Showing 0 client accounts</span>
+
+                    <button type="button" class="back-link" id="backToList" hidden>
+                        <i class="icon-arrow-left"></i>
+                        <span>Back to client list</span>
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="accounts-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Client</th>
+                                <th scope="col">Login</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Date added</th>
+                                <th scope="col" class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="icon-search-x" id="emptyIcon"></i>
+                        <strong id="emptyTitle">No client accounts found</strong>
+                        <span id="emptyText">Try a different search, or add a new client account.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Add account (lower right) -->
+
+    <button type="button" class="fab" id="addAccountButton" aria-label="Add client account">
+        <i class="icon-plus"></i>
+        <span>Add account</span>
+    </button>
+
+
+    <!-- =====================================================
+         ADD / EDIT CLIENT MODAL  (loyalty card + optional pin)
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            id="modalCard"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-user-plus" id="modalIcon"></i></span>
+
+                <div>
+                    <h2 id="modalTitle">Add client account</h2>
+                    <p id="modalSubtitle">Create login credentials, the loyalty card and the client's address.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="clientForm" novalidate>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" name="firstName" autocomplete="off" required>
+                        <span class="field-error" id="firstNameError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" name="lastName" autocomplete="off" required>
+                        <span class="field-error" id="lastNameError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="contact">Contact number</label>
+                        <input type="tel" id="contact" name="contact" placeholder="09XX XXX XXXX" autocomplete="off" required>
+                        <span class="field-error" id="contactError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email <em>(optional)</em></label>
+                        <input type="email" id="email" name="email" autocomplete="off">
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="field field-wide">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" autocomplete="off" required>
+                        <span class="field-error" id="usernameError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" autocomplete="new-password">
+                            <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">
+                                <i class="icon-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-hint" id="passwordHint">At least 8 characters.</span>
+                        <span class="field-error" id="passwordError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+                            <button type="button" class="pw-toggle" data-target="confirmPassword" aria-label="Show password">
+                                <i class="icon-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="confirmPasswordError"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- Loyalty card (clients who already have a paper card) -->
+
+                <div class="location-section">
+
+                    <div class="section-title">
+                        <span class="section-icon"><i class="icon-gift"></i></span>
+                        <div>
+                            <strong>Loyalty card</strong>
+                            <span>For clients who already have a paper card. Enter the stamps already on it.</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="openingStamps">Stamps on the card so far</label>
+                        <input type="number" id="openingStamps" name="openingStamps" inputmode="numeric" min="0" max="9" step="1" value="0">
+                        <span class="field-hint">0 to 9. At 9 stamps the next wash is free.</span>
+                        <span class="field-error" id="openingStampsError"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- Location -->
+
+                <div class="location-section">
+
+                    <div class="section-title">
+                        <span class="section-icon"><i class="icon-map-pin"></i></span>
+                        <div>
+                            <strong>Client location</strong>
+                            <span>The address is required. The GPS pin is optional: it fills in when the client allows location on their first login. You can also pin it yourself.</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="address">Address</label>
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="House no., street, barangay, municipality"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="field-error" id="addressError"></span>
+                    </div>
+
+                    <div class="map-toolbar">
+                        <button type="button" class="btn btn-ghost btn-sm" id="useMyLocation">
+                            <i class="icon-locate-fixed"></i>
+                            <span>Use my current location</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="clearPin">
+                            <i class="icon-map-pin-off"></i>
+                            <span>Clear pin</span>
+                        </button>
+                        <span class="loc-message" id="locMessage" role="status" aria-live="polite"></span>
+                    </div>
+
+                    <div class="map-box" id="pickerMap"></div>
+
+                    <div class="form-grid coords">
+
+                        <div class="field">
+                            <label for="latitude">Latitude <em>(optional)</em></label>
+                            <input type="text" id="latitude" name="latitude" inputmode="decimal" placeholder="17.550000" autocomplete="off">
+                            <span class="field-error" id="latitudeError"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="longitude">Longitude <em>(optional)</em></label>
+                            <input type="text" id="longitude" name="longitude" inputmode="decimal" placeholder="120.383300" autocomplete="off">
+                            <span class="field-error" id="longitudeError"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modalSubmit">Create account</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CLIENT LOCATION VIEWER  (opens when an address is clicked)
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="viewBackdrop" hidden>
+
+        <div
+            class="modal-card modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="viewTitle"
+        >
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-map-pin"></i></span>
+
+                <div>
+                    <h2 id="viewTitle">Client location</h2>
+                    <p id="viewSubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="viewClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <div class="map-box map-box-large" id="viewMap"></div>
+
+            <div class="map-empty" id="viewNoPin" hidden>
+                <i class="icon-map-pin-off"></i>
+                <strong id="viewNoPinTitle"></strong>
+                <span id="viewNoPinText"></span>
+            </div>
+
+            <dl class="view-details">
+                <div>
+                    <dt>Address</dt>
+                    <dd id="viewAddress"></dd>
+                </div>
+                <div>
+                    <dt>Coordinates</dt>
+                    <dd id="viewCoords"></dd>
+                </div>
+                <div class="wide">
+                    <dt>GPS pin</dt>
+                    <dd id="viewSource"></dd>
+                </div>
+            </dl>
+
+            <div class="modal-actions">
+                <a class="btn btn-ghost" id="openInMaps" href="#" target="_blank" rel="noopener noreferrer">
+                    <i class="icon-external-link"></i>
+                    <span id="openInMapsLabel">Open in Maps</span>
+                </a>
+                <button type="button" class="btn btn-primary" id="viewDone">Close</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- dashboard.js MUST be loaded on every page: it runs the sidebar, the
+         notification bell, the profile menu and the sticky header.
+         staff-profile.js fills the header with the staff member's saved details. -->
+    <!-- Map library. Replace with your GPS/map API when it is ready. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <script src="../../admin/admin/dashboard.js"></script>
+    <script src="../shared/staff-profile.js"></script>
+    <script src="client.js"></script>
+
+</body>
+
+</html>

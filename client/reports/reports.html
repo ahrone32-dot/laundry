@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Rhajj Laundry Shop | Reports</title>
+
+    <!-- Fonts: Fredoka (headings) + Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <!-- shared base (sidebar, header), then the client base, then this page -->
+    <link rel="stylesheet" href="../../admin/admin/dashboard.css">
+    <link rel="stylesheet" href="../shared/client-base.css">
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body data-page="reports">
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+
+    <!-- sidebar (computer). The links are filled in by client-base.js -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Main navigation"></nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <div class="page-title">
+                    <span>Client</span>
+                    <h1>Reports</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <!-- profile (filled in by client-base.js) -->
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">C</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">C</span>
+                            <div>
+                                <strong id="profileName">Client</strong>
+                                <span class="profile-role">Client</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong id="profileEmail">No email added</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong id="profileContact">-</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-id-card"></i>
+                                <div>
+                                    <span>Client ID</span>
+                                    <strong id="profileClientId">-</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard">
+
+            <section class="dashboard-intro">
+                <h2>My order history</h2>
+                <p class="intro-text">Your finished and paid orders.</p>
+            </section>
+
+            <!-- summary -->
+            <section class="summary-grid" aria-label="Summary">
+                <article class="summary-card"><span>Orders</span><strong id="sumOrders">0</strong></article>
+                <article class="summary-card"><span>Total spent</span><strong id="sumTotal">&#8369;0.00</strong></article>
+                <article class="summary-card"><span>Laundry weight</span><strong id="sumWeight">0 kg</strong></article>
+                <article class="summary-card">
+                    <span>Payments</span>
+                    <strong class="split"><em id="sumCash">0</em> cash <i>&middot;</i> <em id="sumCashless">0</em> cashless</strong>
+                </article>
+            </section>
+
+            <!-- toolbar -->
+            <div class="toolbar">
+
+                <label class="search-box">
+                    <i class="icon-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search orders" autocomplete="off" aria-label="Search orders">
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden><i class="icon-x"></i></button>
+                </label>
+
+                <label class="select-box">
+                    <span>Sort by</span>
+                    <select id="sortSelect">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="total-desc">Highest price</option>
+                        <option value="total-asc">Lowest price</option>
+                    </select>
+                </label>
+
+                <label class="select-box">
+                    <span>Period</span>
+                    <select id="periodFilter">
+                        <option value="all">All time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This week</option>
+                        <option value="month">This month</option>
+                        <option value="last-month">Last month</option>
+                    </select>
+                </label>
+
+                <label class="select-box">
+                    <span>Payment</span>
+                    <select id="payFilter">
+                        <option value="all">All payments</option>
+                        <option value="cash">Cash</option>
+                        <option value="cashless">Cashless</option>
+                    </select>
+                </label>
+
+                <button type="button" class="btn btn-ghost btn-sm" id="clearFilters" hidden>
+                    <i class="icon-filter-x"></i><span>Clear filters</span>
+                </button>
+
+                <button type="button" class="btn btn-ghost btn-sm" id="refreshButton" aria-label="Refresh">
+                    <i class="icon-refresh-cw" id="refreshIcon"></i><span>Refresh</span>
+                </button>
+
+            </div>
+
+            <!-- table -->
+            <section class="card table-card">
+
+                <p class="meta-line" id="resultCount">Showing 0 of 0 orders</p>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order no.</th>
+                                <th>Customer</th>
+                                <th>Address</th>
+                                <th>Order type</th>
+                                <th>Weight and price</th>
+                                <th>Payment</th>
+                                <th class="right">Handled by</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <i class="icon-chart-column"></i>
+                    <strong>No orders found</strong>
+                    <span>Paid orders appear here. Try clearing your search or filters.</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- floating navigation for phones. The links are filled in by client-base.js -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"></nav>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- one floating menu, moved next to the button that opened it -->
+    <div class="float-menu" id="rowMenu" role="dialog" hidden></div>
+
+    <!-- dashboard.js (shared sidebar and header behavior) and client-base.js must load first -->
+    <script src="../../admin/admin/dashboard.js"></script>
+    <script src="../shared/client-base.js"></script>
+    <script src="reports.js"></script>
+
+</body>
+
+</html>

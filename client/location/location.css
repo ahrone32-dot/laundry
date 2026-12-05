@@ -1,0 +1,511 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP
+   CLIENT: MY LOCATION PAGE
+   Sidebar, header and colors come from ../../admin/dashboard.css.
+   This file only adds what this page needs.
+========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.loc-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    position: relative;
+    padding: 26px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 12px 28px rgba(14, 134, 192, 0.09);
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.panel-icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ocean) 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 8px 16px rgba(14, 134, 192, 0.28);
+}
+
+.panel-icon i {
+    font-size: 21px;
+}
+
+.panel-head h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+.panel-head p {
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   STATUS TAG
+   green = pinned, amber = pending, red = declined
+========================================================= */
+
+.loc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.loc-tag i {
+    font-size: 14px;
+}
+
+.loc-tag.ok {
+    background: #E8FAF1;
+    color: #12864F;
+}
+
+.loc-tag.wait {
+    background: #FFF4E0;
+    color: #A86A0C;
+}
+
+.loc-tag.bad {
+    background: #FFF1F1;
+    color: #C62F3E;
+}
+
+
+/* =========================================================
+   MESSAGE (errors and hints, shown above the step)
+========================================================= */
+
+.notice {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #FFF1F1;
+    border-radius: var(--radius-small);
+    color: #C62F3E;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.step h4 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+}
+
+.step-text {
+    margin-top: 6px;
+    max-width: 46ch;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.step-points {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+    list-style: none;
+}
+
+.step-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.step-points i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: var(--ocean);
+    font-size: 17px;
+}
+
+.step-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.step-meta:empty {
+    display: none;
+}
+
+.step-meta i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    font-size: 16px;
+    color: var(--ocean);
+}
+
+.step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+}
+
+.locating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--foam);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    color: var(--deep);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.locating i {
+    font-size: 20px;
+    color: var(--ocean);
+}
+
+.spin {
+    animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* saved pin details */
+
+.pin-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.pin-details .wide {
+    grid-column: 1 / -1;
+}
+
+.pin-details dt {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pin-details dd {
+    margin-top: 2px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    height: 46px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.btn i {
+    font-size: 16px;
+}
+
+.btn-ghost {
+    background: var(--foam);
+    border: 1px solid var(--border);
+    color: var(--deep);
+}
+
+.btn-ghost:hover {
+    background: var(--cyan-pale);
+}
+
+.btn-primary {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--ocean) 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 8px 18px rgba(14, 134, 192, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 12px 24px rgba(14, 134, 192, 0.4);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+.map-panel {
+    padding: 14px;
+}
+
+.map-box {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    height: 440px;
+    background: var(--cyan-pale);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+}
+
+/* Leaflet adds this class to the map box itself, so it must NOT set a height */
+.leaflet-container {
+    font: inherit;
+}
+
+.map-unavailable {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.map-unavailable i {
+    font-size: 30px;
+    color: var(--ocean);
+}
+
+/* shown instead of the map while there is no pin */
+.map-empty {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--foam);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-medium);
+}
+
+.map-empty i {
+    font-size: 34px;
+    color: var(--cyan);
+}
+
+.map-empty strong {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+.map-empty span {
+    max-width: 380px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.map-caption {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 6px 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.map-caption i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: var(--ocean);
+    font-size: 16px;
+}
+
+/* the pin drawn on the map */
+.map-pin {
+    background: none;
+    border: none;
+    filter: drop-shadow(0 6px 6px rgba(5, 47, 75, 0.35));
+}
+
+.map-pin svg {
+    display: block;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: var(--abyss);
+    border-radius: 999px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 16px 36px rgba(5, 47, 75, 0.35);
+    animation: toast-in 220ms ease;
+}
+
+.toast i {
+    color: #5BE6A4;
+    font-size: 18px;
+}
+
+.toast.error i {
+    color: #FF8A94;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .loc-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .panel {
+        padding: 20px;
+    }
+
+    .map-panel {
+        padding: 12px;
+    }
+
+    .map-box {
+        height: 340px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .step-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .pin-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spin,
+    .toast {
+        animation: none;
+    }
+
+    .btn {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rhajj Laundry Shop | Order Requests</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css">
+
+    <link rel="stylesheet" href="../../admin/admin/dashboard.css">
+    <link rel="stylesheet" href="requests.css">
+</head>
+
+<body>
+
+    <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- sidebar (staff) -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="../logo/logo.png" alt="Rhajj Laundry Shop">
+            </div>
+
+            <button class="mobile-close" id="mobileClose" aria-label="Close navigation">
+                <i class="icon-x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <div class="nav-label">Menu</div>
+
+            <a href="../dashboard/dashboard.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-layout-dashboard"></i></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="../clientAcc/client.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-users"></i></span>
+                <span class="nav-text">Client accounts</span>
+            </a>
+
+            <a href="requests.html" class="nav-item active">
+                <span class="nav-icon"><i class="icon-clipboard-list"></i></span>
+                <span class="nav-text">Order Requests</span>
+            </a>
+
+            <a href="../rewards/rewards.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-gift"></i></span>
+                <span class="nav-text">Rewards</span>
+            </a>
+
+            <a href="../reports/reports.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-chart-column"></i></span>
+                <span class="nav-text">Reports</span>
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-label">System</div>
+
+            <a href="../settings/settings.html" class="nav-item">
+                <span class="nav-icon"><i class="icon-settings"></i></span>
+                <span class="nav-text">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System online</strong>
+                    <span>All services operational</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- main -->
+
+    <main class="main-content">
+
+        <!-- header (identical on every staff page except the title) -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">
+                    <i class="icon-menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <span>Staff</span>
+                    <h1>Order Requests</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="current-date">
+                    <i class="icon-calendar-days"></i>
+                    <span id="currentDate">September 5, 2026</span>
+                </div>
+
+                <div class="notif" id="notif">
+
+                    <button
+                        type="button"
+                        class="notif-button"
+                        id="notifButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="notifMenu"
+                        aria-label="Open notifications"
+                    >
+                        <i class="icon-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+
+                    <div class="notif-menu" id="notifMenu" hidden>
+
+                        <div class="notif-head">
+                            <strong>Notifications</strong>
+                            <button type="button" class="notif-markall" id="notifMarkAll">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <ul class="notif-list" id="notifList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="profile" id="profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileMenu"
+                        aria-label="Open profile menu"
+                    >
+                        <span class="profile-avatar">L</span>
+                        <i class="icon-chevron-down profile-caret"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu" role="menu" hidden>
+
+                        <div class="profile-head">
+                            <span class="profile-avatar large">L</span>
+                            <div>
+                                <strong>Liza Bautista</strong>
+                                <span class="profile-role">Staff</span>
+                            </div>
+                        </div>
+
+                        <ul class="profile-details">
+                            <li>
+                                <i class="icon-mail"></i>
+                                <div>
+                                    <span>Email</span>
+                                    <strong class="profile-email-value">liza.b@rhajjlaundry.com</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-phone"></i>
+                                <div>
+                                    <span>Contact number</span>
+                                    <strong class="profile-contact-value">0919 222 3045</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-map-pin"></i>
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>Caoayan, Ilocos Sur</strong>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="icon-clock"></i>
+                                <div>
+                                    <span>Last login</span>
+                                    <strong id="lastLogin">Today</strong>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="logout-button" id="logoutButton" role="menuitem">
+                            <i class="icon-log-out"></i>
+                            <span>Log out</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard orders-page">
+
+            <section class="dashboard-intro">
+                <h2>Order requests</h2>
+                <p class="intro-text">
+                    Accept pick-up requests, update weights and prices, and record payments.
+                </p>
+            </section>
+
+
+            <!-- Toolbar: one search for all three tables, refresh -->
+
+            <section class="toolbar" aria-label="Search orders">
+
+                <div class="search-box">
+                    <i class="icon-search"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search order number, client, contact, address, staff…"
+                        aria-label="Search orders"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+                        <i class="icon-x"></i>
+                    </button>
+                </div>
+
+                <button type="button" class="refresh-button" id="refreshButton">
+                    <i class="icon-refresh-cw"></i>
+                    <span>Refresh</span>
+                </button>
+
+            </section>
+
+
+            <!-- 1. PICK-UP REQUESTS -->
+
+            <section class="table-card order-section" aria-labelledby="reqTitle">
+
+                <div class="section-head">
+                    <span class="sh-icon"><i class="icon-inbox"></i></span>
+                    <div class="sh-text">
+                        <h3 id="reqTitle">Pick-up requests</h3>
+                        <p>Online requests waiting for approval.</p>
+                    </div>
+                    <span class="count-pill" id="reqCount">0</span>
+                </div>
+
+                <div class="table-meta">
+                    <span id="reqMeta">Showing 0 requests</span>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order no.</th>
+                                <th scope="col">Client</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Pick-up requested</th>
+                                <th scope="col" class="col-actions">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reqBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="reqEmpty" hidden>
+                        <i class="icon-inbox"></i>
+                        <strong id="reqEmptyTitle">No pick-up requests</strong>
+                        <span id="reqEmptyText">New requests from clients appear here.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 2. LAUNDRY ORDERS -->
+
+            <section class="table-card order-section" aria-labelledby="ordTitle">
+
+                <div class="section-head">
+                    <span class="sh-icon"><i class="icon-shirt"></i></span>
+                    <div class="sh-text">
+                        <h3 id="ordTitle">Laundry orders</h3>
+                        <p>Accepted and walk-in orders being processed.</p>
+                    </div>
+                    <span class="count-pill" id="ordCount">0</span>
+
+                    <button type="button" class="btn btn-primary btn-sm sh-action" data-action="walkin">
+                        <i class="icon-plus"></i>
+                        <span>Walk in</span>
+                    </button>
+                </div>
+
+                <div class="table-meta">
+                    <span id="ordMeta">Showing 0 orders</span>
+
+                    <span class="legend" aria-label="Dot colors">
+                        <span><i class="src-dot online" aria-hidden="true"></i>Pick-up request</span>
+                        <span><i class="src-dot walkin" aria-hidden="true"></i>Walk-in</span>
+                    </span>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order no.</th>
+                                <th scope="col">Client</th>
+                                <th scope="col">Pick-up or delivery</th>
+                                <th scope="col">Weight</th>
+                                <th scope="col">Price</th>
+                                <th scope="col" class="col-actions">Actions</th>
+                                <th scope="col" class="col-menu"><span class="sr-only">More details</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="ordEmpty" hidden>
+                        <i class="icon-shirt"></i>
+                        <strong id="ordEmptyTitle">No laundry orders</strong>
+                        <span id="ordEmptyText">Accepted requests and walk-in orders appear here.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 3. READY FOR PICK-UP OR DELIVERY -->
+
+            <section class="table-card order-section" aria-labelledby="rdyTitle">
+
+                <div class="section-head">
+                    <span class="sh-icon"><i class="icon-package-check"></i></span>
+                    <div class="sh-text">
+                        <h3 id="rdyTitle">Ready for pick-up or delivery</h3>
+                        <p>Finished laundry waiting for payment.</p>
+                    </div>
+                    <span class="count-pill" id="rdyCount">0</span>
+                </div>
+
+                <div class="table-meta">
+                    <span id="rdyMeta">Showing 0 orders</span>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order no.</th>
+                                <th scope="col">Client</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Address</th>
+                                <th scope="col">Weight and price</th>
+                                <th scope="col">Pick-up or delivery</th>
+                                <th scope="col" class="col-actions">Payment</th>
+                                <th scope="col" class="col-menu"><span class="sr-only">More details</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rdyBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="rdyEmpty" hidden>
+                        <i class="icon-package-check"></i>
+                        <strong id="rdyEmptyTitle">Nothing ready yet</strong>
+                        <span id="rdyEmptyText">Finished laundry appears here until it is paid.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Floating details menu (the 3-dot button on each row) -->
+
+    <div class="row-menu" id="rowMenu" role="dialog" aria-label="Order details" hidden></div>
+
+
+    <!-- =====================================================
+         WALK-IN: CHOOSE A CLIENT
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="pickBackdrop" hidden>
+
+        <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-user-plus"></i></span>
+
+                <div>
+                    <h2 id="pickTitle">New walk-in order</h2>
+                    <p>Choose the client who is at the counter.</p>
+                </div>
+
+                <button type="button" class="modal-close" id="pickClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <div class="search-box pick-search">
+                <i class="icon-search"></i>
+                <input
+                    type="search"
+                    id="pickSearch"
+                    placeholder="Search name, contact or address…"
+                    aria-label="Search clients"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="pick-wrap">
+
+                <table class="orders-table pick-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pickBody"></tbody>
+                </table>
+
+                <div class="empty-state" id="pickEmpty" hidden>
+                    <i class="icon-search-x"></i>
+                    <strong>No clients found</strong>
+                    <span>Try a different search, or add the client on the Client accounts page.</span>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <a class="btn btn-ghost" href="../client/client.html">
+                    <i class="icon-user-plus"></i>
+                    <span>Add a client</span>
+                </a>
+                <button type="button" class="btn btn-primary" id="pickCancel">Cancel</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         WALK-IN DETAILS  /  UPDATE ORDER  (same card)
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="orderBackdrop" hidden>
+
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-pencil" id="orderIcon"></i></span>
+
+                <div>
+                    <h2 id="orderTitle">Update order</h2>
+                    <p id="orderSubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="orderClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <form id="orderForm" novalidate>
+
+                <p class="field-hint" id="orderHint">Fill in only the types the client brought.</p>
+
+                <div class="cat-card">
+                    <div class="cat-head"><span class="cat-icon"><i class="icon-shirt"></i></span>Assorted clothes</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="clothesKg">Weight in kg <em>(optional)</em></label>
+                            <input type="text" id="clothesKg" inputmode="decimal" placeholder="e.g. 5.5" autocomplete="off">
+                            <span class="field-error" id="clothesKgError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="clothesPrice">Price in pesos <em>(optional)</em></label>
+                            <input type="text" id="clothesPrice" inputmode="decimal" placeholder="e.g. 330" autocomplete="off">
+                            <span class="field-error" id="clothesPriceError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cat-card">
+                    <div class="cat-head"><span class="cat-icon"><i class="icon-bath"></i></span>Linens and towels</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="linensKg">Weight in kg <em>(optional)</em></label>
+                            <input type="text" id="linensKg" inputmode="decimal" placeholder="e.g. 5.5" autocomplete="off">
+                            <span class="field-error" id="linensKgError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="linensPrice">Price in pesos <em>(optional)</em></label>
+                            <input type="text" id="linensPrice" inputmode="decimal" placeholder="e.g. 330" autocomplete="off">
+                            <span class="field-error" id="linensPriceError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cat-card">
+                    <div class="cat-head"><span class="cat-icon"><i class="icon-bed-double"></i></span>Comforter</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="comforterKg">Weight in kg <em>(optional)</em></label>
+                            <input type="text" id="comforterKg" inputmode="decimal" placeholder="e.g. 5.5" autocomplete="off">
+                            <span class="field-error" id="comforterKgError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="comforterPrice">Price in pesos <em>(optional)</em></label>
+                            <input type="text" id="comforterPrice" inputmode="decimal" placeholder="e.g. 330" autocomplete="off">
+                            <span class="field-error" id="comforterPriceError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-total">
+                    <span>Total</span>
+                    <strong id="orderTotal">Nothing entered yet</strong>
+                </div>
+
+                <fieldset class="choice-field">
+                    <legend>Pick-up or delivery</legend>
+                    <div class="choice-group">
+                        <label class="choice">
+                            <input type="radio" name="handover" id="handoverPickup" value="pick-up" checked>
+                            <span><i class="icon-store"></i>Pick-up at the shop</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="handover" id="handoverDelivery" value="delivery">
+                            <span><i class="icon-truck"></i>Delivery</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="orderBack" hidden>
+                        <i class="icon-arrow-left"></i>
+                        <span>Change client</span>
+                    </button>
+                    <button type="button" class="btn btn-ghost" id="orderCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="orderSubmit">Save changes</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RECORD PAYMENT
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="payBackdrop" hidden>
+
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+
+            <div class="modal-head">
+
+                <span class="modal-icon"><i class="icon-banknote"></i></span>
+
+                <div>
+                    <h2 id="payTitle">Record payment</h2>
+                    <p id="paySubtitle"></p>
+                </div>
+
+                <button type="button" class="modal-close" id="payClose" aria-label="Close">
+                    <i class="icon-x"></i>
+                </button>
+
+            </div>
+
+            <div class="pay-amount">
+                <span>Amount to collect</span>
+                <strong id="payAmount">₱0.00</strong>
+            </div>
+
+            <form id="payForm" novalidate>
+
+                <fieldset class="choice-field">
+                    <legend>How was it paid?</legend>
+                    <div class="choice-group">
+                        <label class="choice">
+                            <input type="radio" name="payMode" id="payCash" value="cash" checked>
+                            <span><i class="icon-banknote"></i>Cash</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="payMode" id="payCashless" value="cashless">
+                            <span><i class="icon-smartphone"></i>Cashless</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-field" id="methodField" hidden>
+                    <legend>Cashless method</legend>
+                    <div class="choice-group">
+                        <label class="choice">
+                            <input type="radio" name="payMethod" id="methodGcash" value="GCash" checked>
+                            <span>GCash</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="payMethod" id="methodBank" value="Bank transfer">
+                            <span>Bank transfer</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="payCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="paySubmit">Record payment</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- dashboard.js MUST be loaded on every page: it runs the sidebar, the
+         notification bell, the profile menu and the sticky header.
+         staff-profile.js fills the header with the staff member's saved details. -->
+    <script src="../../admin/admin/dashboard.js"></script>
+    <script src="../shared/staff-profile.js"></script>
+    <script src="requests.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,442 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP — STAFF DASHBOARD
+   Shared colors, sidebar, header, bubbles and base cards are
+   inherited from ../admin/dashboard.css.
+========================================================= */
+
+.staff-dashboard {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.staff-kpi-grid {
+    align-items: stretch;
+}
+
+.staff-dashboard .kpi-card {
+    min-height: 204px;
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-dashboard .kpi-main {
+    margin-top: 15px;
+}
+
+.staff-dashboard .kpi-label {
+    max-width: 190px;
+    line-height: 1.35;
+}
+
+.staff-kpi-request .kpi-icon {
+    background: linear-gradient(145deg, #5BD6FF, var(--ocean));
+}
+
+.staff-kpi-pickup .kpi-icon {
+    background: linear-gradient(145deg, #3FD8D0, #0C8FA8);
+}
+
+.staff-kpi-processing .kpi-icon {
+    background: linear-gradient(145deg, var(--ocean), var(--deep));
+}
+
+.staff-kpi-ready .kpi-icon {
+    background: linear-gradient(145deg, #75D9B0, #159B78);
+}
+
+.kpi-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--ocean-dark);
+    font-size: 12px;
+    font-weight: 800;
+    transition: gap var(--transition), color var(--transition);
+}
+
+.kpi-link:hover {
+    gap: 11px;
+    color: var(--abyss);
+}
+
+.kpi-link i {
+    font-size: 14px;
+}
+
+.staff-work-section,
+.staff-shortcuts-section {
+    margin-top: 34px;
+}
+
+.staff-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.staff-section-heading h2 {
+    color: var(--abyss);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.staff-section-heading .intro-text {
+    margin-top: 3px;
+}
+
+.staff-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--ocean-dark);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.staff-view-all:hover {
+    color: var(--abyss);
+}
+
+.work-queue-card {
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 12px 28px rgba(14, 134, 192, 0.09);
+}
+
+.work-queue-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.work-queue-meta > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.work-queue-meta i {
+    color: var(--ocean);
+    font-size: 16px;
+}
+
+.sample-note {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--foam);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.work-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.work-item {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr 1fr auto;
+    align-items: center;
+    gap: 18px;
+    min-height: 82px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--transition);
+}
+
+.work-item:last-child {
+    border-bottom: none;
+}
+
+.work-item:hover {
+    background: #F7FCFF;
+}
+
+.work-order,
+.work-service,
+.work-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.work-order strong {
+    color: var(--abyss);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.work-order span,
+.work-service span,
+.work-schedule span {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.work-service small,
+.work-schedule small {
+    color: var(--text-light);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.work-status {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 150px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.status-review {
+    color: #A86A0C;
+    background: #FFF7E8;
+    border: 1px solid #F5E3BE;
+}
+
+.status-pickup {
+    color: #2F62C9;
+    background: #E6F0FF;
+    border: 1px solid #D5E5FF;
+}
+
+.status-processing {
+    color: var(--ocean-dark);
+    background: var(--cyan-pale);
+    border: 1px solid var(--border);
+}
+
+.status-ready {
+    color: #12864F;
+    background: #E8FAF1;
+    border: 1px solid #CDEEDD;
+}
+
+.queue-empty {
+    padding: 38px 20px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.queue-empty i {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--ocean);
+    font-size: 28px;
+}
+
+.queue-empty strong {
+    display: block;
+    color: var(--abyss);
+    font-size: 14px;
+}
+
+.queue-empty span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.queue-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.queue-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--foam);
+    color: var(--deep);
+    font-size: 12px;
+    font-weight: 800;
+    transition: border-color var(--transition), background var(--transition);
+}
+
+.queue-refresh:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-pale);
+}
+
+.queue-refresh.loading i {
+    animation: staff-spin 700ms linear infinite;
+}
+
+@keyframes staff-spin {
+    to { transform: rotate(360deg); }
+}
+
+.staff-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.shortcut-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    min-height: 92px;
+    padding: 17px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    box-shadow: 0 8px 20px rgba(14, 134, 192, 0.07);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.shortcut-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan-soft);
+    box-shadow: 0 13px 25px rgba(14, 134, 192, 0.12);
+}
+
+.shortcut-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #D9F3FF, #B9E9FF);
+    color: var(--ocean-dark);
+    font-size: 20px;
+}
+
+.shortcut-card > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.shortcut-card strong {
+    color: var(--abyss);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.shortcut-card small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.shortcut-arrow {
+    flex: 0 0 auto;
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+@media (max-width: 1180px) {
+    .staff-shortcuts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1000px) {
+    .work-item {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 18px;
+    }
+
+    .work-status {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 768px) {
+    .staff-dashboard .kpi-card {
+        min-height: 190px;
+    }
+
+    .staff-section-heading {
+        align-items: flex-start;
+    }
+
+    .staff-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .work-item {
+        padding: 15px 16px;
+    }
+
+    .work-queue-meta,
+    .queue-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .staff-section-heading {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .work-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .work-status {
+        justify-self: start;
+    }
+
+    .queue-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shortcut-card {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .queue-refresh.loading i {
+        animation: none;
+    }
+}

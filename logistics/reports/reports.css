@@ -1,0 +1,776 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP — LOGISTICS: REPORTS
+   Loaded after ../../admin/dashboard.css (the shared sidebar, header
+   and colors). Tables stay tables;
+   a table scrolls sideways inside its card on narrow screens.
+========================================================= */
+
+/* =========================================================
+   TOOLBAR  (search, refresh)
+========================================================= */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 18px;
+}
+
+.search-box {
+    flex: 1 1 320px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.search-box > i {
+    position: absolute;
+    left: 16px;
+
+    color: var(--ocean);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 46px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 4px 12px rgba(14, 134, 192, 0.06);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-box input::placeholder {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(60, 200, 255, 0.2);
+}
+
+.search-box input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.search-clear {
+    position: absolute;
+    right: 10px;
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--foam);
+    border-radius: 50%;
+    color: var(--text-secondary);
+}
+
+.search-clear[hidden] {
+    display: none;
+}
+
+.search-clear:hover {
+    background: var(--cyan-pale);
+    color: var(--deep);
+}
+
+.refresh-button {
+    height: 48px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    color: var(--deep);
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(14, 134, 192, 0.06);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.refresh-button i {
+    font-size: 17px;
+    color: var(--ocean);
+}
+
+.refresh-button:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 6px 16px rgba(14, 134, 192, 0.16);
+}
+
+.refresh-button.loading i {
+    animation: spin 700ms linear infinite;
+}
+
+.refresh-button:disabled {
+    cursor: progress;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   TABLE CARDS
+========================================================= */
+
+.table-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 12px 28px rgba(14, 134, 192, 0.09);
+
+    overflow: hidden;
+}
+
+.table-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding: 12px 22px;
+
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.orders-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+}
+
+.orders-table thead th {
+    padding: 12px 12px;
+
+    background: var(--foam);
+    border-bottom: 1px solid var(--border);
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.orders-table tbody td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--border-light);
+
+    font-size: 14px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.orders-table thead th:first-child,
+.orders-table tbody td:first-child {
+    padding-left: 22px;
+}
+
+.orders-table thead th:last-child,
+.orders-table tbody td:last-child {
+    padding-right: 22px;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tbody tr {
+    transition: background var(--transition);
+}
+
+.orders-table tbody tr:hover {
+    background: #F7FCFF;
+}
+
+.order-no {
+    color: var(--abyss);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 1px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Empty state */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+.empty-state i {
+    font-size: 40px;
+    color: var(--cyan);
+}
+
+.empty-state strong {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+.empty-state span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* =========================================================
+   FLOATING DETAILS MENU  (3-dot button)
+========================================================= */
+
+.row-menu {
+    position: fixed;
+    z-index: 250;
+
+    width: 290px;
+    max-width: calc(100vw - 16px);
+    padding: 8px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+
+    box-shadow: 0 20px 44px rgba(5, 47, 75, 0.25);
+
+    animation: menu-pop 160ms ease;
+}
+
+.row-menu[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    z-index: 400;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    max-width: calc(100vw - 32px);
+    padding: 13px 20px;
+
+    background: var(--abyss);
+    border-radius: 999px;
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 16px 36px rgba(5, 47, 75, 0.35);
+
+    animation: toast-in 220ms ease;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+.toast i {
+    flex-shrink: 0;
+    color: #5BE6A4;
+    font-size: 18px;
+}
+
+.toast.error i {
+    color: #FF8A94;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* =========================================================
+   SORT / FILTER PILLS  (Reports)
+========================================================= */
+
+.sort-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 48px;
+    padding: 0 14px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    box-shadow: 0 4px 12px rgba(14, 134, 192, 0.06);
+}
+
+.sort-box:focus-within {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(60, 200, 255, 0.2);
+}
+
+.sort-box > i {
+    color: var(--ocean);
+    font-size: 17px;
+}
+
+.sort-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sort-box select {
+    height: 100%;
+    max-width: 190px;
+    padding-right: 4px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--deep);
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.sort-box select:focus {
+    outline: none;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 18px;
+}
+
+.clear-filters {
+    height: 48px;
+    padding: 0 18px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #FFF1F1;
+    border: 1px solid #F5C9CD;
+    border-radius: 999px;
+
+    color: #C62F3E;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.clear-filters[hidden] {
+    display: none;
+}
+
+.clear-filters:hover {
+    background: #FFE3E5;
+}
+
+/* =========================================================
+   SUMMARY CARDS  (Reports)
+========================================================= */
+
+.reports-page {
+    padding-bottom: 60px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+.sum-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 18px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        0 10px 24px rgba(14, 134, 192, 0.08);
+}
+
+.sum-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    color: var(--white);
+    font-size: 21px;
+
+    background: linear-gradient(145deg, #5BD6FF, var(--ocean));
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        0 8px 16px rgba(14, 134, 192, 0.25);
+}
+
+.sum-card:nth-child(2) .sum-icon { background: linear-gradient(145deg, var(--ocean), var(--deep)); }
+
+.sum-card:nth-child(3) .sum-icon { background: linear-gradient(145deg, #3FD8D0, #0C8FA8); }
+
+.sum-card:nth-child(4) .sum-icon { background: linear-gradient(145deg, #7EC8FF, #3B7DD8); }
+
+.sum-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sum-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+}
+
+.sum-split {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 2px;
+}
+
+.sum-split em {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.sum-split strong {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+/* =========================================================
+   REPORTS TABLE CELLS
+========================================================= */
+
+.cust-name {
+    display: block;
+    color: var(--abyss);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.addr-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.total-text {
+    display: block;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--deep);
+}
+
+.pay-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 3px 10px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pay-pill i {
+    font-size: 12px;
+}
+
+.pay-pill.cash {
+    background: #E8FAF1;
+    color: #12864F;
+}
+
+.pay-pill.cashless {
+    background: #E6F0FF;
+    color: #2F62C9;
+}
+
+/* title line of the floating menu (order number and date) */
+
+.row-menu-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 8px 10px 10px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.row-menu-head strong {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--abyss);
+}
+
+.row-menu-head span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* "Weight and price" cell in the Ready table opens the breakdown */
+
+.detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 10px;
+
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-small);
+
+    text-align: left;
+
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.detail-btn i {
+    color: var(--ocean);
+    font-size: 16px;
+    transition: transform 200ms ease;
+}
+
+.detail-btn:hover,
+.detail-btn[aria-expanded="true"] {
+    background: var(--cyan-pale);
+    border-color: var(--cyan);
+}
+
+.detail-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.rm-title {
+    padding: 8px 10px 6px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rm-line {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+    gap: 12px;
+
+    padding: 9px 10px;
+}
+
+.rm-line + .rm-line {
+    border-top: 1px dashed var(--border);
+}
+
+.rm-line span {
+    color: var(--abyss);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rm-line em {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rm-line strong {
+    min-width: 76px;
+    color: var(--abyss);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.rm-total {
+    margin-top: 4px;
+    background: var(--foam);
+    border-radius: var(--radius-small);
+    border-top: none !important;
+}
+
+.rm-total strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+/* =========================================================
+   TABLE LAYOUT
+   Tables stay tables. When the screen is narrower than the
+   table, the card scrolls sideways instead of stacking.
+========================================================= */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1180px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .toolbar,
+.filters {
+        gap: 10px;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .sort-box {
+        flex: 1 1 140px;
+    }
+
+    .sort-box select {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .sort-label {
+        display: none;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-meta {
+        padding: 12px 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .refresh-button span {
+        display: none;
+    }
+
+    .refresh-button {
+        padding: 0 16px;
+    }
+
+}

@@ -1,0 +1,376 @@
+/* =========================================================
+   RHAJJ LAUNDRY SHOP
+   CLIENT: LOYALTY STAMPS PAGE
+   Layout and colors come from ../../admin/dashboard.css and
+   ../shared/client-base.css. This file only adds what this page needs.
+========================================================= */
+
+.loyalty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card-icon.award {
+    background: linear-gradient(135deg, #5FD6A0 0%, #12A05E 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 8px 16px rgba(18, 160, 94, 0.28);
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+}
+
+
+/* ---------- progress ---------- */
+
+.progress-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.progress-line strong {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+}
+
+.progress-line span {
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.progress-bar {
+    height: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #E3F4FB;
+}
+
+.progress-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), var(--ocean));
+    transition: width 300ms ease;
+}
+
+
+/* ---------- the small stamps on the page ---------- */
+
+.mini-stamps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mini-stamps li {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--border);
+    border-radius: 50%;
+    background: var(--foam);
+    color: var(--text-light);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mini-stamps li.done {
+    border: 2px solid transparent;
+    color: var(--white);
+    background: linear-gradient(145deg, #5BD6FF, var(--ocean));
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 6px 14px rgba(14, 134, 192, 0.25);
+}
+
+.mini-stamps li.reward {
+    border-color: #9BE5C3;
+    background: #E8FAF1;
+    color: #12864F;
+}
+
+.mini-stamps li.reward.claimed {
+    border-color: transparent;
+    color: var(--white);
+    background: linear-gradient(145deg, #5FD6A0, #12A05E);
+}
+
+.mini-stamps i {
+    font-size: 20px;
+}
+
+
+/* ---------- finished cards ---------- */
+
+.finished-count {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.finished-count strong {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1;
+    color: #12864F;
+}
+
+.finished-count span {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.chips:empty {
+    display: none;
+}
+
+.chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--foam);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.chip strong {
+    color: var(--abyss);
+    font-weight: 800;
+}
+
+
+/* ---------- stamp tiles in the history ---------- */
+
+.stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stamp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-medium);
+    background: var(--white);
+}
+
+.stamp .stamp-no {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--foam);
+    color: var(--text-light);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.stamp strong {
+    display: block;
+    color: var(--abyss);
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.stamp .sub {
+    display: block;
+    margin-top: 1px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stamp em {
+    color: var(--text-light);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.stamp.done {
+    border-color: #BFE7F7;
+    background: var(--foam);
+}
+
+.stamp.done .stamp-no {
+    color: var(--white);
+    background: linear-gradient(145deg, #5BD6FF, var(--ocean));
+}
+
+.stamp.empty {
+    border-style: dashed;
+}
+
+.stamp.reward-marker-tile {
+    grid-column: 1 / -1;
+    border-color: #9BE5C3;
+    background: #F2FCF7;
+}
+
+.stamp.reward-marker-tile .stamp-no {
+    color: #12864F;
+    background: #E8FAF1;
+}
+
+.stamp.reward-marker-tile.claimed {
+    background: #E8FAF1;
+}
+
+.stamp.reward-marker-tile.claimed .stamp-no {
+    color: var(--white);
+    background: linear-gradient(145deg, #5FD6A0, #12A05E);
+}
+
+
+/* ---------- finished cards accordion ---------- */
+
+#cardsList {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.card-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    background: var(--white);
+    overflow: hidden;
+}
+
+.card-item summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.card-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-item summary:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: -3px;
+}
+
+.ci-no {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--white);
+    background: linear-gradient(145deg, #5FD6A0, #12A05E);
+}
+
+.ci-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ci-main strong {
+    display: block;
+    color: var(--abyss);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ci-main span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ci-chevron {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    transition: transform var(--transition);
+}
+
+.card-item[open] .ci-chevron {
+    transform: rotate(180deg);
+}
+
+.card-body {
+    padding: 0 16px 16px;
+}
+
+
+@media (max-width: 1000px) {
+
+    .loyalty-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .card {
+        padding: 20px;
+    }
+
+    .stamp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-actions .btn {
+        flex: 1 1 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .progress-bar span,
+    .ci-chevron {
+        transition: none;
+    }
+
+}
