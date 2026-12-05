@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const MESSAGES = {
         invalid: "That username or password is not right. Please try again.",
         ambiguous: "More than one account uses that email. Please log in with your username.",
-        archived: "This account is no longer active. Please contact the shop.",
+        archived: "This account has been archived.",
         locked: "Too many attempts. Please wait a few minutes, then try again.",
         failed: "We could not log you in right now. Please try again."
     };
@@ -353,5 +353,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     previewNote.hidden = !PREVIEW_MODE;
     usernameInput.focus();
+
+    // sent back here because the account was archived while it was logged in
+    if (/[?&]archived=1/.test(window.location.search)) {
+        showAlert(MESSAGES.archived);
+    }
 
 });

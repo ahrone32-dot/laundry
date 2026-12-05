@@ -364,6 +364,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // every account works at the one branch
+    const DEFAULT_BRANCH = "Caoayan, Ilocos Sur";
+
     // the logged-in account, as the profile menu shows it
     let account = null;
     let profileObserver = null;
@@ -375,7 +378,7 @@ document.addEventListener("DOMContentLoaded", function () {
             role: String(user.role || sessionRole || ""),
             email: user.email || "",
             contact: user.contact || "",
-            branch: user.branch || user.address || "",
+            branch: user.branch || DEFAULT_BRANCH,
             username: user.username || ""
         };
     }
@@ -392,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
             role: String(session.role || ""),
             email: session.email || "",
             contact: session.contact || "",
-            branch: session.branch || session.address || "",
+            branch: session.branch || DEFAULT_BRANCH,
             username: session.username || ""
         };
     }
@@ -412,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         setProfileRow(/^e-?mail/i, who.email || "No email added");
         setProfileRow(/^contact/i, who.contact || "-");
-        setProfileRow(/^branch/i, who.branch || "-");
+        setProfileRow(/^branch/i, who.branch || DEFAULT_BRANCH);
         setProfileRow(/^last login/i, session && session.at ? loginText(session.at) : "Today");
     }
 
@@ -499,6 +502,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 : null;
 
             if (!user) throw new Error("No account with id " + session.id + " was found in the database.");
+
+            // the account was archived while this person was logged in: send them out
+            if (user.archived) {
+                try {
+                    sessionStorage.removeItem(SESSION_KEY);
+                    sessionStorage.removeItem("rhajj.client.preview");
+                } catch (storageError) { /* ignore */ }
+
+                window.location.replace(loginUrl + "?archived=1");
+                return;
+            }
 
             setAccount(accountFromUser(user));
 

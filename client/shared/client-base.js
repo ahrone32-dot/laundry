@@ -219,6 +219,14 @@
         }
 
         if (user.archived) {
+            // archived while logged in: back to the login page
+            try {
+                sessionStorage.removeItem("rhajj.session");
+                sessionStorage.removeItem("rhajj.client.preview");
+            } catch (storageError) { /* ignore */ }
+
+            window.location.replace("/login/login.html?archived=1");
+
             throw new Error(
                 "This client account is archived."
             );

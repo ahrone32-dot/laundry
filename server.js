@@ -318,7 +318,7 @@ app.post("/login", async (req, res) => {
 
         if (user.archived) {
             return res.status(403).json({
-                message: "This account is archived"
+                message: "This account has been archived"
             });
         }
 
@@ -562,7 +562,7 @@ app.patch("/account/:id/profile", async (req, res) => {
         const user = await User.findById(req.params.id);
 
         if (!user) return res.status(404).json({ message: "Account not found" });
-        if (user.archived) return res.status(403).json({ message: "This account is archived" });
+        if (user.archived) return res.status(403).json({ message: "This account has been archived" });
 
         // only these four things can be changed from a Settings page
         const body = {
@@ -591,7 +591,7 @@ app.post("/account/:id/password", async (req, res) => {
         const user = await User.findById(req.params.id);
 
         if (!user) return res.status(404).json({ message: "Account not found" });
-        if (user.archived) return res.status(403).json({ message: "This account is archived" });
+        if (user.archived) return res.status(403).json({ message: "This account has been archived" });
 
         const currentPassword = String(req.body.currentPassword || "");
         const newPassword = String(req.body.newPassword || "");
