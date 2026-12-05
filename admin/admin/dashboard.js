@@ -1,6 +1,6 @@
 // The login page, found from where this script file lives (admin/dashboard.js), so the
 // same link is right on every page that loads this file, whatever its folder depth.
-const loginUrl = new URL("../login/login.html", document.currentScript.src).href;
+const loginUrl = "/login/login.html";
 
 /* =========================================================
    ACCOUNT API (shared by the Settings pages of admin, staff, logistics and client)
@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // blocked storage: nothing to clear
             }
 
-            window.location.href = "../../login/login.html";
+            window.location.href = "/login/login.html";
         });
     }
 
