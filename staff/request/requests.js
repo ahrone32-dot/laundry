@@ -564,11 +564,43 @@ document.addEventListener("DOMContentLoaded", function () {
     // INTEGRATION POINT: price per kg from the Services and Pricing page.
     // Returns { clothes: 60, ... } for the types that have a per-kg price.
     // A type with no matching row uses the first per-kg price on the list.
+    // The price list is kept in MongoDB (saved from the Services and Pricing page).
+    // Fetch it once and remember it, so staff on any device get automatic prices.
+    let sharedShop = null;
+
+    async function loadSharedShop() {
+        try {
+            const response = await fetch("/shop");
+            if (!response.ok) return;
+
+            const body = await response.json();
+
+            if (body && body.data && Array.isArray(body.data.services)) {
+                sharedShop = body.data;
+            }
+        } catch (error) {
+            console.error("Could not load the price list:", error);
+        }
+    }
+
+    // used only when no price list was ever saved anywhere: the same sample prices
+    // the Services and Pricing page shows until someone edits them
+    const SAMPLE_SHOP = {
+        services: [{
+            available: true,
+            prices: [
+                { label: "Regular clothes", price: 50, unit: "per kg" },
+                { label: "Bedsheets and towels", price: 60, unit: "per kg" },
+                { label: "Comforters and blankets", price: 90, unit: "per kg" }
+            ]
+        }]
+    };
+
     function getRates() {
         const result = {};
 
         try {
-            const shop = JSON.parse(localStorage.getItem(SHOP_KEY));
+            const shop = sharedShop || JSON.parse(localStorage.getItem(SHOP_KEY)) || SAMPLE_SHOP;
             const services = shop && Array.isArray(shop.services) ? shop.services : [];
             const service = services.find(function (s) { return s.available !== false; }) || services[0];
             const rows = service && Array.isArray(service.prices) ? service.prices.filter(function (p) {
@@ -1525,7 +1557,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             row.kg.value = item && item.kg != null ? String(item.kg) : "";
             row.price.value = item && item.price != null ? String(item.price) : "";
-            touched[row.cat.key] = !!item && item.price != null;
+            // a price that matches the price list keeps following the weight; only a custom price is kept
+            touched[row.cat.key] = !!item && item.price != null && !(
+                rates[row.cat.key] && item.kg != null &&
+                Math.abs(item.price - round2(item.kg * rates[row.cat.key])) < 0.01
+            );
         });
 
         if (mode === "update") {
@@ -2054,6 +2090,8 @@ document.addEventListener("DOMContentLoaded", function () {
 async function startPage() {
 
     console.log("STARTING PAGE");
+
+    await loadSharedShop();
 
     await loadOrderClientsFromDatabase();
 

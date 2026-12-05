@@ -9,6 +9,7 @@ const connectDB = require("./mongo");
 const User = require("./models/usersCollection");
 const Order = require("./models/ordersCollection");
 const Notification = require("./models/notificationsCollection");
+const Shop = require("./models/shopCollection");
 
 const app = express();
 
@@ -1246,6 +1247,52 @@ app.delete("/orders/:id", async (req, res) => {
         res.status(500).json({
             message: error.message
         });
+    }
+});
+
+// ========================================
+// SHOP SETTINGS (price list, rules, opening hours)
+// One shared copy, so every device sees the same prices.
+// ========================================
+
+app.get("/shop", async (req, res) => {
+    try {
+        const doc = await Shop.findOne({ key: "main" });
+
+        res.json({ data: doc ? doc.data : null });
+
+    } catch (error) {
+        console.error("GET SHOP ERROR:", error);
+
+        res.status(500).json({ message: error.message });
+    }
+});
+
+app.put("/shop", async (req, res) => {
+    try {
+        const data = req.body && req.body.data;
+
+        if (!data || !Array.isArray(data.services)) {
+            return res.status(400).json({ message: "Invalid shop data" });
+        }
+
+        // pictures stay in the browser: they are too big to keep here
+        data.services = data.services.map(function (service) {
+            return Object.assign({}, service, { image: null });
+        });
+
+        await Shop.findOneAndUpdate(
+            { key: "main" },
+            { key: "main", data: data },
+            { upsert: true, returnDocument: "after" }
+        );
+
+        res.json({ message: "Shop saved" });
+
+    } catch (error) {
+        console.error("SAVE SHOP ERROR:", error);
+
+        res.status(500).json({ message: error.message });
     }
 });
 

@@ -152,9 +152,52 @@ document.addEventListener("DOMContentLoaded", function () {
         return defaultShop();
     }
 
+    // keep a shared copy in MongoDB so staff and clients on other devices get the same prices
+    function pushShopToServer() {
+        fetch("/shop", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: shop })
+        }).catch(function (error) {
+            console.error("SHOP SYNC ERROR:", error);
+        });
+    }
+
+    // take the shared copy when there is one (keeping the pictures saved in this browser);
+    // when there is none yet, share the one saved here so the prices carry over
+    async function pullShopFromServer() {
+        try {
+            const response = await fetch("/shop");
+            if (!response.ok) return;
+
+            const body = await response.json();
+            const remote = body && body.data;
+
+            if (!remote || !Array.isArray(remote.services) || !Array.isArray(remote.rules)) {
+                if (localStorage.getItem(STORAGE_KEY)) pushShopToServer();
+                return;
+            }
+
+            remote.services.forEach(function (service) {
+                const mine = shop.services.find(function (s) { return s.id === service.id; });
+                if (!service.image && mine && mine.image) service.image = mine.image;
+            });
+
+            if (!Array.isArray(remote.hours) || remote.hours.length !== 7) remote.hours = defaultHours();
+
+            shop = remote;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(shop));
+            renderAll();
+
+        } catch (error) {
+            console.error("SHOP LOAD ERROR:", error);
+        }
+    }
+
     function saveShop() {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(shop));
+            pushShopToServer();
             return true;
         } catch (error) {
             return false;       // storage full or blocked
@@ -1054,5 +1097,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ====================================================== */
 
     renderAll();
+    pullShopFromServer();
 
 });
