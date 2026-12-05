@@ -12,6 +12,7 @@ const Notification = require("./models/notificationsCollection");
 const Shop = require("./models/shopCollection");
 
 const app = express();
+app.set("trust proxy", 1);   // Railway sits behind a proxy: keep https in the sitemap
 
 
 // ========================================
@@ -1294,6 +1295,36 @@ app.put("/shop", async (req, res) => {
 
         res.status(500).json({ message: error.message });
     }
+});
+
+// ========================================
+// SEARCH ENGINES
+// Only the public login page is listed. The private pages are blocked.
+// ========================================
+
+app.get("/robots.txt", (req, res) => {
+    const base = req.protocol + "://" + req.get("host");
+
+    res.type("text/plain").send(
+        "User-agent: *\n" +
+        "Allow: /login/\n" +
+        "Disallow: /admin/\n" +
+        "Disallow: /staff/\n" +
+        "Disallow: /client/\n" +
+        "Disallow: /logistics/\n\n" +
+        "Sitemap: " + base + "/sitemap.xml\n"
+    );
+});
+
+app.get("/sitemap.xml", (req, res) => {
+    const base = req.protocol + "://" + req.get("host");
+
+    res.type("application/xml").send(
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "  <url><loc>" + base + "/login/login.html</loc></url>\n" +
+        "</urlset>\n"
+    );
 });
 
 // ========================================

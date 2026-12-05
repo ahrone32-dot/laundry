@@ -1086,7 +1086,7 @@
 .price-head,
 .price-row {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1fr) 36px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.8fr) 36px;
     gap: 8px;
     align-items: center;
 }
@@ -1346,7 +1346,7 @@
     }
 
     .price-row {
-        grid-template-columns: 1fr 1fr 36px;
+        grid-template-columns: 1fr 1fr 1fr 36px;
     }
 
     .price-row .pr-label {

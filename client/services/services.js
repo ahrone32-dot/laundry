@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return '<li>' +
                            '<span class="pl-label">' + esc(p.label) + '</span>' +
                            '<span class="pl-price">' + esc(client.money(p.price)) + '</span>' +
-                           '<span class="pl-unit">' + esc(p.unit) + '</span>' +
+                           '<span class="pl-unit">' + esc(p.unit) + (p.minKg ? ' \u00b7 min. ' + esc(p.minKg) + ' kg' : '') + '</span>' +
                        '</li>';
             }).join("");
 
@@ -148,5 +148,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     render();
+
+    // the price list is kept in MongoDB: get the latest (deleted prices disappear here too)
+    fetch("/shop").then(function (r) { return r.ok ? r.json() : null; }).then(function (body) {
+        const remote = body && body.data;
+        if (!remote || !Array.isArray(remote.services) || !Array.isArray(remote.rules)) return;
+
+        try {
+            const mine = JSON.parse(localStorage.getItem(client.KEYS.shop)) || {};
+
+            // pictures are not shared, keep the one saved in this browser
+            remote.services.forEach(function (service) {
+                const old = (mine.services || []).find(function (x) { return x.id === service.id; });
+                if (!service.image && old && old.image) service.image = old.image;
+            });
+
+            localStorage.setItem(client.KEYS.shop, JSON.stringify(remote));
+        } catch (error) {
+            return;
+        }
+
+        render();
+    }).catch(function () {});
 
 });

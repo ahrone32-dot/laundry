@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
            services: [{
              id, name, description, turnaround, available,
              image,                 // picture as a data URL, or null
-             prices: [{ id, label, price, unit }],
+             prices: [{ id, label, price, unit, minKg }],   // minKg is optional: the least weight charged
              updatedAt
            }],
            rules: [{ id, title, details }],
@@ -331,7 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return '<li>' +
                            '<span class="pl-label">' + esc(p.label) + '</span>' +
                            '<span class="pl-price">' + esc(formatPrice(p.price)) + '</span>' +
-                           '<span class="pl-unit">' + esc(p.unit) + '</span>' +
+                           '<span class="pl-unit">' + esc(p.unit) + (p.minKg ? ' \u00b7 min. ' + esc(p.minKg) + ' kg' : '') + '</span>' +
                        '</li>';
             }).join("");
 
@@ -548,12 +548,14 @@ document.addEventListener("DOMContentLoaded", function () {
             '<input type="text" class="pr-label" maxlength="50" placeholder="e.g. Regular clothes" aria-label="Item or load" autocomplete="off">' +
             '<div class="pr-money"><span>\u20b1</span><input type="text" class="pr-price" inputmode="decimal" placeholder="0.00" aria-label="Price" autocomplete="off"></div>' +
             '<input type="text" class="pr-unit" maxlength="20" placeholder="per kg" aria-label="Unit" autocomplete="off">' +
+            '<input type="text" class="pr-min" inputmode="decimal" maxlength="6" placeholder="none" aria-label="Minimum kg charged" title="Least weight charged, in kg. Leave empty for no minimum." autocomplete="off">' +
             '<button type="button" class="icon-btn danger pr-remove" aria-label="Remove this price" title="Remove"><i class="icon-trash-2"></i></button>';
 
         // set values through the DOM so quotes or symbols can't break the markup
         row.querySelector(".pr-label").value = item ? item.label : "";
         row.querySelector(".pr-price").value = item ? Number(item.price).toFixed(2) : "";
         row.querySelector(".pr-unit").value = item ? item.unit : "";
+        row.querySelector(".pr-min").value = item && item.minKg ? String(item.minKg) : "";
 
         priceRows.appendChild(row);
         return row;
@@ -728,14 +730,20 @@ document.addEventListener("DOMContentLoaded", function () {
             const rawPrice = row.querySelector(".pr-price").value.replace(/[\u20b1,\s]/g, "");
             const unit = row.querySelector(".pr-unit").value.trim();
 
+            const rawMin = row.querySelector(".pr-min").value.replace(/[\s]/g, "");
+            const minOk = rawMin === "" || (/^\d{1,4}(\.\d{1,2})?$/.test(rawMin) && Number(rawMin) > 0);
+
             const price = Number(rawPrice);
-            const valid = label !== "" && unit !== "" &&
+            const valid = label !== "" && unit !== "" && minOk &&
                           /^\d{1,6}(\.\d{1,2})?$/.test(rawPrice) && price > 0;
 
             row.classList.toggle("invalid", !valid);
             if (!valid) ok = false;
 
-            return { id: row.dataset.id, label: label, price: price, unit: unit };
+            const item = { id: row.dataset.id, label: label, price: price, unit: unit };
+            if (rawMin !== "" && minOk) item.minKg = Number(rawMin);
+
+            return item;
         });
 
         return { ok: ok, prices: prices };
@@ -769,7 +777,7 @@ document.addEventListener("DOMContentLoaded", function () {
             priceError.textContent = "Add at least one price.";
             valid = false;
         } else if (!result.ok) {
-            priceError.textContent = "Each price needs an item, an amount above zero (like 50 or 50.00), and a unit.";
+            priceError.textContent = "Each price needs an item, an amount above zero (like 50 or 50.00), a unit, and a minimum kg above zero (or leave it empty).";
             valid = false;
         }
 

@@ -596,8 +596,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }]
     };
 
+    // least weight charged for each type (from "Min. kg" on the Services and Pricing page)
+    let minKgs = {};
+
     function getRates() {
         const result = {};
+        minKgs = {};
 
         try {
             const shop = sharedShop || JSON.parse(localStorage.getItem(SHOP_KEY)) || SAMPLE_SHOP;
@@ -607,15 +611,32 @@ document.addEventListener("DOMContentLoaded", function () {
                 return /kg/i.test(String(p.unit || "") + " " + String(p.label || "")) && Number(p.price) > 0;
             }) : [];
 
+            // a row that matches none of the three types is a general per-kg price
+            const general = rows.find(function (p) {
+                return !CATEGORIES.some(function (c) { return c.rate.test(String(p.label || "")); });
+            });
+
+            // a type whose price was deleted from the list gets NO automatic price
             CATEGORIES.forEach(function (cat) {
-                const row = rows.find(function (p) { return cat.rate.test(String(p.label || "")); }) || rows[0];
-                if (row) result[cat.key] = Number(row.price);
+                const row = rows.find(function (p) { return cat.rate.test(String(p.label || "")); }) || general;
+
+                if (row) {
+                    result[cat.key] = Number(row.price);
+                    if (Number(row.minKg) > 0) minKgs[cat.key] = Number(row.minKg);
+                }
             });
         } catch (error) {
             // no price list yet: staff type the prices
         }
 
         return result;
+    }
+
+    // price of a weight at the price list rate; lighter orders pay the minimum weight
+    function autoPrice(key, kg) {
+        if (!rates[key] || !(kg > 0) || !Number.isFinite(kg)) return null;
+
+        return round2(Math.max(kg, minKgs[key] || 0) * rates[key]);
     }
 
     function round2(n) {
@@ -1534,8 +1555,13 @@ document.addEventListener("DOMContentLoaded", function () {
         clearFieldErrors();
 
         rates = getRates();
+        const minNotes = CATEGORIES.filter(function (c) { return minKgs[c.key]; }).map(function (c) {
+            return c.label + " " + minKgs[c.key] + " kg";
+        });
+
         orderHint.textContent = Object.keys(rates).length
-            ? "The price fills in from the weight using the price list. You can change it."
+            ? "The price fills in from the weight using the price list. You can change it." +
+              (minNotes.length ? " Minimum charge: " + minNotes.join(", ") + " (lighter laundry pays the minimum)." : "")
             : "Fill in only the types the client brought. You can add the rest later.";
 
         // the client's 10th transaction: the first 5 kg are free, automatically
@@ -1560,7 +1586,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // a price that matches the price list keeps following the weight; only a custom price is kept
             touched[row.cat.key] = !!item && item.price != null && !(
                 rates[row.cat.key] && item.kg != null &&
-                Math.abs(item.price - round2(item.kg * rates[row.cat.key])) < 0.01
+                Math.abs(item.price - autoPrice(row.cat.key, item.kg)) < 0.01
             );
         });
 
@@ -1596,7 +1622,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!touched[row.cat.key] && rates[row.cat.key]) {
                 const kg = Number(row.kg.value.trim());
-                row.price.value = kg > 0 && Number.isFinite(kg) ? round2(kg * rates[row.cat.key]).toFixed(2) : "";
+                const auto = autoPrice(row.cat.key, kg);
+                row.price.value = auto != null ? auto.toFixed(2) : "";
             }
 
             updateTotal();
