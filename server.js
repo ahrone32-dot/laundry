@@ -984,6 +984,25 @@ app.get("/orders", async (req, res) => {
 
 app.post("/orders", async (req, res) => {
     try {
+        // double-click guard: if this client already sent a request for the same
+        // pick-up time in the last 2 minutes, return that one instead of a new copy
+        if (
+            req.body.customerId &&
+            req.body.pickupAt &&
+            (req.body.status || "request") === "request"
+        ) {
+            const recent = await Order.findOne({
+                customerId: req.body.customerId,
+                status: "request",
+                pickupAt: new Date(req.body.pickupAt),
+                createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) }
+            });
+
+            if (recent) {
+                return res.status(200).json(recent);
+            }
+        }
+
         const order = new Order({
             orderNumber: req.body.orderNumber,
             status: req.body.status || "request",

@@ -928,7 +928,20 @@ Object.assign(
         els.time.addEventListener("input", function () { setTimeError(els, ""); });
         els.form.addEventListener("submit", async function (event) {
         event.preventDefault();
-        await submitOrder(els);
+
+        // ignore extra clicks while one order is already being sent
+        if (els.sending) return;
+        els.sending = true;
+
+        const sendButton = els.form.querySelector('button[type="submit"]');
+        if (sendButton) sendButton.disabled = true;
+
+        try {
+            await submitOrder(els);
+        } finally {
+            els.sending = false;
+            if (sendButton) sendButton.disabled = false;
+        }
         });
 
         return els;
